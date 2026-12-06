@@ -4,56 +4,181 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     initial = True
 
-    dependencies = [
-    ]
+    dependencies = []
 
     operations = [
         migrations.CreateModel(
-            name='ConfigData',
+            name="ConfigData",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('name', models.CharField(max_length=50, verbose_name='Name')),
-                ('value', models.CharField(max_length=100, verbose_name='Value')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("name", models.CharField(max_length=50, verbose_name="Name")),
+                ("value", models.CharField(max_length=100, verbose_name="Value")),
             ],
         ),
         migrations.CreateModel(
-            name='SupertrendHourly',
+            name="SupertrendHourly",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('created_date', models.DateField(auto_now_add=True, verbose_name='Created Date')),
-                ('updated_date', models.DateField(auto_now=True, verbose_name='Updated Date')),
-                ('symbol', models.CharField(max_length=50, verbose_name='Symbol')),
-                ('company_name', models.CharField(blank=True, max_length=200, null=True, verbose_name='Company Name')),
-                ('instrument', models.CharField(blank=True, max_length=50, null=True, verbose_name='Instrument')),
-                ('is_instrument_fetched', models.BooleanField(default=False, verbose_name='Is Instrument Fetched')),
-                ('is_fetched', models.BooleanField(default=False, verbose_name='Is Fetched')),
-                ('close_0', models.FloatField(blank=True, null=True, verbose_name='Close 0')),
-                ('close_1', models.FloatField(blank=True, null=True, verbose_name='Close 1')),
-                ('close_2', models.FloatField(blank=True, null=True, verbose_name='Close 2')),
-                ('close_3', models.FloatField(blank=True, null=True, verbose_name='Close 3')),
-                ('close_4', models.FloatField(blank=True, null=True, verbose_name='Close 4')),
-                ('close_5', models.FloatField(blank=True, null=True, verbose_name='Close 5')),
-                ('close_6', models.FloatField(blank=True, null=True, verbose_name='Close 6')),
-                ('close_7', models.FloatField(blank=True, null=True, verbose_name='Close 7')),
-                ('close_8', models.FloatField(blank=True, null=True, verbose_name='Close 8')),
-                ('close_9', models.FloatField(blank=True, null=True, verbose_name='Close 9')),
-                ('sup_0', models.FloatField(blank=True, null=True, verbose_name='Supertrend 0')),
-                ('sup_1', models.FloatField(blank=True, null=True, verbose_name='Supertrend 1')),
-                ('sup_2', models.FloatField(blank=True, null=True, verbose_name='Supertrend 2')),
-                ('sup_3', models.FloatField(blank=True, null=True, verbose_name='Supertrend 3')),
-                ('sup_4', models.FloatField(blank=True, null=True, verbose_name='Supertrend 4')),
-                ('sup_5', models.FloatField(blank=True, null=True, verbose_name='Supertrend 5')),
-                ('sup_6', models.FloatField(blank=True, null=True, verbose_name='Supertrend 6')),
-                ('sup_7', models.FloatField(blank=True, null=True, verbose_name='Supertrend 7')),
-                ('sup_8', models.FloatField(blank=True, null=True, verbose_name='Supertrend 8')),
-                ('sup_9', models.FloatField(blank=True, null=True, verbose_name='Supertrend 9')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                (
+                    "created_date",
+                    models.DateField(auto_now_add=True, verbose_name="Created Date"),
+                ),
+                (
+                    "updated_date",
+                    models.DateField(auto_now=True, verbose_name="Updated Date"),
+                ),
+                ("symbol", models.CharField(max_length=50, verbose_name="Symbol")),
+                (
+                    "company_name",
+                    models.CharField(
+                        blank=True,
+                        max_length=200,
+                        null=True,
+                        verbose_name="Company Name",
+                    ),
+                ),
+                (
+                    "instrument",
+                    models.CharField(
+                        blank=True, max_length=50, null=True, verbose_name="Instrument"
+                    ),
+                ),
+                (
+                    "is_instrument_fetched",
+                    models.BooleanField(
+                        default=False, verbose_name="Is Instrument Fetched"
+                    ),
+                ),
+                (
+                    "is_fetched",
+                    models.BooleanField(default=False, verbose_name="Is Fetched"),
+                ),
+                (
+                    "close_0",
+                    models.FloatField(blank=True, null=True, verbose_name="Close 0"),
+                ),
+                (
+                    "close_1",
+                    models.FloatField(blank=True, null=True, verbose_name="Close 1"),
+                ),
+                (
+                    "close_2",
+                    models.FloatField(blank=True, null=True, verbose_name="Close 2"),
+                ),
+                (
+                    "close_3",
+                    models.FloatField(blank=True, null=True, verbose_name="Close 3"),
+                ),
+                (
+                    "close_4",
+                    models.FloatField(blank=True, null=True, verbose_name="Close 4"),
+                ),
+                (
+                    "close_5",
+                    models.FloatField(blank=True, null=True, verbose_name="Close 5"),
+                ),
+                (
+                    "close_6",
+                    models.FloatField(blank=True, null=True, verbose_name="Close 6"),
+                ),
+                (
+                    "close_7",
+                    models.FloatField(blank=True, null=True, verbose_name="Close 7"),
+                ),
+                (
+                    "close_8",
+                    models.FloatField(blank=True, null=True, verbose_name="Close 8"),
+                ),
+                (
+                    "close_9",
+                    models.FloatField(blank=True, null=True, verbose_name="Close 9"),
+                ),
+                (
+                    "sup_0",
+                    models.FloatField(
+                        blank=True, null=True, verbose_name="Supertrend 0"
+                    ),
+                ),
+                (
+                    "sup_1",
+                    models.FloatField(
+                        blank=True, null=True, verbose_name="Supertrend 1"
+                    ),
+                ),
+                (
+                    "sup_2",
+                    models.FloatField(
+                        blank=True, null=True, verbose_name="Supertrend 2"
+                    ),
+                ),
+                (
+                    "sup_3",
+                    models.FloatField(
+                        blank=True, null=True, verbose_name="Supertrend 3"
+                    ),
+                ),
+                (
+                    "sup_4",
+                    models.FloatField(
+                        blank=True, null=True, verbose_name="Supertrend 4"
+                    ),
+                ),
+                (
+                    "sup_5",
+                    models.FloatField(
+                        blank=True, null=True, verbose_name="Supertrend 5"
+                    ),
+                ),
+                (
+                    "sup_6",
+                    models.FloatField(
+                        blank=True, null=True, verbose_name="Supertrend 6"
+                    ),
+                ),
+                (
+                    "sup_7",
+                    models.FloatField(
+                        blank=True, null=True, verbose_name="Supertrend 7"
+                    ),
+                ),
+                (
+                    "sup_8",
+                    models.FloatField(
+                        blank=True, null=True, verbose_name="Supertrend 8"
+                    ),
+                ),
+                (
+                    "sup_9",
+                    models.FloatField(
+                        blank=True, null=True, verbose_name="Supertrend 9"
+                    ),
+                ),
             ],
             options={
-                'ordering': ['symbol'],
-                'constraints': [models.UniqueConstraint(fields=('symbol',), name='orange_supertrendhourly_unique_stock')],
+                "ordering": ["symbol"],
+                "constraints": [
+                    models.UniqueConstraint(
+                        fields=("symbol",), name="orange_supertrendhourly_unique_stock"
+                    )
+                ],
             },
         ),
     ]

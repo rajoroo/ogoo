@@ -10,8 +10,7 @@ from orange.stock_fetch import supertrend_hourly_queryset
 
 
 def get_kite_client(request):
-    """Returns a kite client object
-    """
+    """Returns a kite client object"""
     kite = KiteConnect(api_key=settings.ORANGE_API_KEY)
     if "access_token" in request.session:
         kite.set_access_token(request.session["access_token"])
@@ -23,17 +22,17 @@ def login(request):
     request_token = request.GET.get("request_token")
 
     if not request_token:
-        return render(request, 'login_error.html', {})
+        return render(request, "login_error.html", {})
 
     if request.method == "POST":
         secret_key = request.POST.get("secret_key")
         kite = KiteConnect(api_key=settings.ORANGE_API_KEY)
         data = kite.generate_session(request_token, api_secret=secret_key)
         kite.set_access_token(data["access_token"])
-        request.session['access_token'] = data["access_token"]
-        return redirect('home-view')
+        request.session["access_token"] = data["access_token"]
+        return redirect("home-view")
 
-    return render(request, 'login.html', {})
+    return render(request, "login.html", {})
 
 
 @login_required
@@ -45,7 +44,7 @@ def configuration_page(request):
         "active_page": "configuration",
         "active_path": None,
         "configs": configs,
-        "login_url": kite.login_url()
+        "login_url": kite.login_url(),
     }
     return render(request, "configuration/configure_settings.html", context=context)
 
@@ -74,14 +73,16 @@ def upload_supertrend_stocks(request):
 def get_supertrend_instruments(request):
     """Update supertrend stocks instrument"""
     kite = get_kite_client(request)
-    nse = kite.instruments('NSE')
+    nse = kite.instruments("NSE")
     nse_data = pd.DataFrame(nse)
     recs = SupertrendHourly.objects.all()
     for rec in recs:
         try:
-            rec.instrument = nse_data[nse_data.tradingsymbol == rec.symbol].instrument_token.values[0]
-        except:
-            pass
+            rec.instrument = nse_data[
+                nse_data.tradingsymbol == rec.symbol
+            ].instrument_token.values[0]
+        except Exception as e:
+            print("---Fail---{}".format(e.message))
     SupertrendHourly.objects.bulk_update(recs, ["instrument"], batch_size=1000)
     return redirect("config-view")
 

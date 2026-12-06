@@ -14,19 +14,29 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+
 from django.contrib import admin
 from django.urls import path, include
 from orange import views
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
+    path("admin/", admin.site.urls),
     path("accounts/", include("django.contrib.auth.urls")),
-    path('login/', views.login),
-    path('', views.supertrend_page, name='home-view'),
-    path('confs/', views.configuration_page, name='config-view'),
+    path("login/", views.login),
+    path("", views.supertrend_page, name="home-view"),
+    path("confs/", views.configuration_page, name="config-view"),
     path("sup_upload/", views.upload_supertrend_stocks, name="supertrend-upload"),
-    path("sup_instruments/", views.get_supertrend_instruments, name="supertrend-instrument"),
+    path(
+        "sup_instruments/",
+        views.get_supertrend_instruments,
+        name="supertrend-instrument",
+    ),
     path("sup_data/", views.fetch_supertrend_data, name="supertrend-data"),
-    path("sup_all_data/", views.fetch_supertrend_data, {"fetch_type": "all"}, name="supertrend-data-all"),
+    path(
+        "sup_all_data/",
+        views.fetch_supertrend_data,
+        {"fetch_type": "all"},
+        name="supertrend-data-all",
+    ),
     path("supertrend/", views.supertrend_page, name="supertrend-view"),
 ]
