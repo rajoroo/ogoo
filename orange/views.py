@@ -7,15 +7,7 @@ from kiteconnect import KiteConnect
 from orange.forms import UploadFileForm
 from orange.models import ConfigData, SupertrendHourly
 from orange.stock_fetch import supertrend_hourly_queryset
-from orange.tools import upload_stock_list_file
-
-
-def get_kite_client(request):
-    """Returns a kite client object"""
-    kite = KiteConnect(api_key=settings.ORANGE_API_KEY)
-    if "access_token" in request.session:
-        kite.set_access_token(request.session["access_token"])
-    return kite
+from orange.tools import get_kite_client, upload_stock_list_file
 
 
 @login_required
@@ -29,8 +21,10 @@ def login(request):
         secret_key = request.POST.get("secret_key")
         kite = KiteConnect(api_key=settings.ORANGE_API_KEY)
         data = kite.generate_session(request_token, api_secret=secret_key)
+        config_obj, _ = ConfigData.objects.get_or_create(name="access_token")
+        config_obj.value = data["access_token"]
+        config_obj.save()
         kite.set_access_token(data["access_token"])
-        request.session["access_token"] = data["access_token"]
         return redirect("home-view")
 
     return render(request, "login.html", {})
@@ -73,7 +67,7 @@ def upload_supertrend_stocks(request):
 @login_required
 def get_supertrend_instruments(request):
     """Update supertrend stocks instrument"""
-    kite = get_kite_client(request)
+    kite = get_kite_client()
     nse = kite.instruments("NSE")
     nse_data = pd.DataFrame(nse)
     recs = SupertrendHourly.objects.all()
@@ -82,8 +76,8 @@ def get_supertrend_instruments(request):
             rec.instrument = nse_data[
                 nse_data.tradingsymbol == rec.symbol
             ].instrument_token.values[0]
-        except Exception as e:
-            print("---Fail---{}".format(e.message))
+        except Exception:
+            print("---Fail---{}".format(rec.symbol))
     SupertrendHourly.objects.bulk_update(recs, ["instrument"], batch_size=1000)
     return redirect("config-view")
 
@@ -91,7 +85,7 @@ def get_supertrend_instruments(request):
 @login_required
 def fetch_supertrend_data(request, fetch_type=None):
     """Fetch supertrend data"""
-    kite = get_kite_client(request)
+    kite = get_kite_client()
     if fetch_type == "all":
         recs = SupertrendHourly.objects.all()
     else:

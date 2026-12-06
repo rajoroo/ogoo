@@ -7,8 +7,10 @@ from orange.stock_utils import heikin_ashi, heikin_ashi_supertrend
 
 
 class ConfigData(models.Model):
-    name = models.CharField(max_length=50, verbose_name="Name")
-    value = models.CharField(max_length=100, verbose_name="Value")
+    name = models.CharField(max_length=100, verbose_name="Name")
+    value = models.CharField(
+        max_length=100, verbose_name="Value", null=True, blank=True
+    )
 
 
 class SupertrendHourly(models.Model):
@@ -16,9 +18,6 @@ class SupertrendHourly(models.Model):
     updated_date = models.DateField(verbose_name="Updated Date", auto_now=True)
 
     symbol = models.CharField(max_length=50, verbose_name="Symbol")
-    company_name = models.CharField(
-        max_length=200, verbose_name="Company Name", null=True, blank=True
-    )
     instrument = models.CharField(
         max_length=50, verbose_name="Instrument", null=True, blank=True
     )
@@ -88,6 +87,8 @@ class SupertrendHourly(models.Model):
                 setattr(self, attr, value)
             self.is_fetched = True
             self.save()
-        except Exception as e:
-            print("---Fail---{}".format(e.message))
+        except Exception:
+            print("---Fail---{}".format(self.symbol))
+            self.is_fetched = True
+            self.save()
         return None

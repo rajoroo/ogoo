@@ -8,7 +8,9 @@ authors = [
 ]
 requires-python = ">=3.14"
 dependencies = [
+    "apscheduler>=3.11.3",
     "django>=6.1.4",
+    "django-apscheduler>=0.7.0",
     "django-environ>=0.14.0",
     "gunicorn>=27.0.1",
     "kiteconnect>=5.2.2",

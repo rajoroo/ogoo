@@ -1,8 +1,19 @@
 import io
 
 import pandas as pd
+from django.conf import settings
+from kiteconnect import KiteConnect
 
-from orange.models import SupertrendHourly
+from orange.models import ConfigData, SupertrendHourly
+
+
+def get_kite_client():
+    """Returns a kite client object"""
+    kite = KiteConnect(api_key=settings.ORANGE_API_KEY)
+    config_obj, created = ConfigData.objects.get_or_create(name="access_token")
+    if not created:
+        kite.set_access_token(config_obj.value)
+    return kite
 
 
 def upload_stock_list_file(csv_file):

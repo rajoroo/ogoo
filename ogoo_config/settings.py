@@ -38,6 +38,9 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    # Third-party apps
+    "django_apscheduler",
+    # My apps
     "orange",
 ]
 
@@ -76,8 +79,12 @@ WSGI_APPLICATION = "ogoo_config.wsgi.application"
 
 DATABASES = {
     "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+        "ENGINE": os.getenv("ORANGE_DB_ENGINE"),
+        "NAME": os.getenv("ORANGE_DB_NAME"),
+        "USER": os.getenv("ORANGE_DB_USER"),
+        "PASSWORD": os.getenv("ORANGE_DB_PASSWORD"),
+        "HOST": os.getenv("ORANGE_DB_HOST"),
+        "PORT": os.getenv("ORANGE_DB_PORT"),
     }
 }
 
@@ -106,10 +113,9 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = "en-us"
 
-TIME_ZONE = "UTC"
+TIME_ZONE = "Asia/Kolkata"
 
 USE_I18N = True
-
 USE_TZ = True
 
 
