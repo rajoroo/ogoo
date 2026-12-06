@@ -1,12 +1,13 @@
-from django.shortcuts import render, redirect
-from django.conf import settings
-from kiteconnect import KiteConnect
-from django.contrib.auth.decorators import login_required
-from orange.models import ConfigData, SupertrendHourly
-from orange.forms import UploadFileForm
-from orange.tools import upload_stock_list_file
 import pandas as pd
+from django.conf import settings
+from django.contrib.auth.decorators import login_required
+from django.shortcuts import redirect, render
+from kiteconnect import KiteConnect
+
+from orange.forms import UploadFileForm
+from orange.models import ConfigData, SupertrendHourly
 from orange.stock_fetch import supertrend_hourly_queryset
+from orange.tools import upload_stock_list_file
 
 
 def get_kite_client(request):

@@ -1,6 +1,7 @@
+from datetime import date, timedelta
+
 import pandas as pd
 from django.db import models
-from datetime import date, timedelta
 
 from orange.stock_utils import heikin_ashi, heikin_ashi_supertrend
 

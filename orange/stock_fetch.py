@@ -1,11 +1,12 @@
 from django.db.models import (
-    Q,
-    F,
-    Case,
-    When,
-    Value,
     BooleanField,
+    Case,
+    F,
+    Q,
+    Value,
+    When,
 )
+
 from orange.models import SupertrendHourly
 
 

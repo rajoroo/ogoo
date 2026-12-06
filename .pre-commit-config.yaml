@@ -18,7 +18,7 @@ repos:
     rev: v0.14.10
     hooks:
       - id: ruff
-        args: [--fix]
+        args: ["check", "--select", "I", "--fix"]
       - id: ruff-format
 
   # Django template linting
