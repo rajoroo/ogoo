@@ -1,0 +1,19 @@
+{% extends "base/base.html" %}
+{% load static %}
+
+{% block title %}
+<title>{{title}}</title>
+{% endblock title %}
+
+{% block content %}
+
+    {% include "stock/supertrend_hourly_cross_0.html" %}
+    {% include "stock/supertrend_hourly_cross_2.html" %}
+    {% include "stock/supertrend_hourly_cross_9.html" %}
+    {% include "stock/supertrend_bullish.html" %}
+
+{% endblock content %}
+
+{% block js_scripts %}
+<script src="{% static 'js/load_upload_file.js' %}" crossorigin="anonymous"></script>
+{% endblock js_scripts %}

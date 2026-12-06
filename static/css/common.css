@@ -1,0 +1,140 @@
+.green-table {
+    font-family: Arial, Helvetica, sans-serif;
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.green-table td, .green-table th {
+    border: 1px solid #ddd;
+    padding: 8px;
+}
+
+.green-table tr:nth-child(even){background-color: #f2f2f2;}
+
+.green-table tr:hover {background-color: #ddd;}
+
+.green-table th {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    text-align: left;
+    background-color: #76b852;
+    color: white;
+}
+
+.green-col {
+    background-color: #76b852;
+    color: white;
+}
+
+.red-col {
+    background-color: #FF6666;
+    color: white;
+}
+
+
+.card .card-header h3::after {
+  content: "";
+  background-color: #76b852;
+  position: absolute;
+  left: 0px;
+  top: 20px;
+  width: 4px;
+  height: 20px;
+}
+
+.txt-rt {
+    text-align: right;
+}
+
+table td.value {
+    text-align: right;
+}
+
+.navbar-dark .navbar-nav .nav-link.active {
+    font-size: 18px;
+}
+
+
+.form-check-input:checked {
+    background-color: #76b852;
+    border-color: #76b852;
+}
+
+.mar-30 {
+    margin-left: 30px;
+}
+
+
+:root {
+  --loader-color: #def37a;
+  --time: 3s;
+  --size: 3px;
+}
+
+.loader {
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+    position: fixed;
+    top: 0; left: 0;
+    display: none;
+    align-content: center;
+    justify-content: flex-start;
+    z-index: 100000;
+}
+
+.loader__element {
+	height: var(--size);
+	width: 100%;
+
+}
+
+.loader__element:before {
+	content: '';
+	display: block;
+	background-color: var(--loader-color);
+	height: var(--size);
+	width: 0;
+    animation: getWidth var(--time) ease-in infinite;
+}
+
+@keyframes getWidth {
+	100% { width: 100%; }
+}
+
+
+#to_top_btn {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  right: 30px;
+  z-index: 99;
+  font-size: 18px;
+  border: none;
+  outline: none;
+  background-color: #76b852;
+  color: white;
+  cursor: pointer;
+  padding: 15px;
+  border-radius: 4px;
+}
+
+#to_top_btn:hover {
+  background-color: #ddd;
+}
+
+.scroll_act{
+    float: right;
+    margin-right: 0.5rem;
+}
+
+.resize-select {
+    width: 300px !important;
+}
+
+.rect-box {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 1px solid rgba(0, 0, 0, .2);
+}

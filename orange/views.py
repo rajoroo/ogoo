@@ -1,0 +1,125 @@
+from django.shortcuts import render, redirect
+from django.conf import settings
+from kiteconnect import KiteConnect
+from django.contrib.auth.decorators import login_required
+from orange.models import ConfigData, SupertrendHourly
+from orange.forms import UploadFileForm
+from orange.tools import upload_stock_list_file
+import pandas as pd
+from orange.stock_fetch import supertrend_hourly_queryset
+
+
+def get_kite_client(request):
+    """Returns a kite client object
+    """
+    kite = KiteConnect(api_key=settings.ORANGE_API_KEY)
+    if "access_token" in request.session:
+        kite.set_access_token(request.session["access_token"])
+    return kite
+
+
+@login_required
+def login(request):
+    request_token = request.GET.get("request_token")
+
+    if not request_token:
+        return render(request, 'login_error.html', {})
+
+    if request.method == "POST":
+        secret_key = request.POST.get("secret_key")
+        kite = KiteConnect(api_key=settings.ORANGE_API_KEY)
+        data = kite.generate_session(request_token, api_secret=secret_key)
+        kite.set_access_token(data["access_token"])
+        request.session['access_token'] = data["access_token"]
+        return redirect('home-view')
+
+    return render(request, 'login.html', {})
+
+
+@login_required
+def configuration_page(request):
+    """Config page view"""
+    kite = KiteConnect(api_key=settings.ORANGE_API_KEY)
+    configs = ConfigData.objects.all()
+    context = {
+        "active_page": "configuration",
+        "active_path": None,
+        "configs": configs,
+        "login_url": kite.login_url()
+    }
+    return render(request, "configuration/configure_settings.html", context=context)
+
+
+@login_required
+def upload_supertrend_stocks(request):
+    """Upload supertrend stocks symbols"""
+    if request.method == "POST":
+        form = UploadFileForm(request.POST, request.FILES)
+        if form.is_valid():
+            upload_stock_list_file(form.cleaned_data["file"])
+            return redirect("config-view")
+    else:
+        form = UploadFileForm()
+    return render(
+        request,
+        "configuration/stock_file_upload.html",
+        {
+            "form": form,
+            "title": "Upload Stocks List",
+        },
+    )
+
+
+@login_required
+def get_supertrend_instruments(request):
+    """Update supertrend stocks instrument"""
+    kite = get_kite_client(request)
+    nse = kite.instruments('NSE')
+    nse_data = pd.DataFrame(nse)
+    recs = SupertrendHourly.objects.all()
+    for rec in recs:
+        try:
+            rec.instrument = nse_data[nse_data.tradingsymbol == rec.symbol].instrument_token.values[0]
+        except:
+            pass
+    SupertrendHourly.objects.bulk_update(recs, ["instrument"], batch_size=1000)
+    return redirect("config-view")
+
+
+@login_required
+def fetch_supertrend_data(request, fetch_type=None):
+    """Fetch supertrend data"""
+    kite = get_kite_client(request)
+    if fetch_type == "all":
+        recs = SupertrendHourly.objects.all()
+    else:
+        recs = SupertrendHourly.objects.filter(is_fetched=False).all()
+    for rec in recs:
+        print(rec.symbol)
+        rec.generate_result(kite)
+    return redirect("config-view")
+
+
+@login_required
+def supertrend_page(request):
+    """Supertrend Hourly View"""
+    qs = supertrend_hourly_queryset()
+    cross_0_qs = qs.filter(cross_0=True)
+    cross_2_qs = qs.filter(cross_2=True)
+    cross_9_qs = qs.filter(cross_9=True)
+    to_calculate = SupertrendHourly.objects.filter(is_fetched=False).count()
+    total_stock = SupertrendHourly.objects.all().count()
+
+    context = {
+        "title": "Supertrend",
+        "active_page": "supertrend_page",
+        "cross_0_list": cross_0_qs,
+        "cross_0_count": cross_0_qs.count(),
+        "cross_2_list": cross_2_qs,
+        "cross_2_count": cross_2_qs.count(),
+        "cross_9_list": cross_9_qs,
+        "cross_9_count": cross_9_qs.count(),
+        "to_calculate": to_calculate,
+        "total_stock": total_stock,
+    }
+    return render(request, "stock/supertrend_hourly_page.html", context)

@@ -1,0 +1,59 @@
+{% extends "base/base.html" %}
+{% load static %}
+
+{% block title %}
+<title>Oroose - Configuration</title>
+{% endblock title %}
+
+{% block content %}
+
+    <div class="row">
+        <div class="col-12 col-sm-12">
+            <div class="card nifty-table">
+                <div class="card-header border-bottom">
+                    <h3 class="card-title mb-0">Authentication</h3>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="btn-list">
+                            <a href="{{login_url}}" class="btn btn-primary">Auth URL</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12 col-sm-12">
+            <div class="card nifty-table">
+                <div class="card-header border-bottom">
+                    <h3 class="card-title mb-0">Supertrend</h3>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="btn-list">
+                            <button type="button" class="btn btn-primary modal_act" trigger-url="{% url 'supertrend-upload' %}" data-toggle="modal" data-target="#modal_popup_area">Upload Stocks</button>
+                            <a href="{% url 'supertrend-instrument' %}" class="btn btn-primary">Get Instruments</a>
+                            <a href="{% url 'supertrend-data' %}" class="btn btn-primary">Fetch Supertrend Data</a>
+                            <a href="{% url 'supertrend-data-all' %}" class="btn btn-primary">Fetch All Supertrend Data</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<!-- Modal -->
+<div class="modal fade" id="modal_popup_area" tabindex="-3" role="dialog" aria-labelledby="modal_popup_location_label" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div id="modelresultarea" class="modal-content">
+        </div>
+    </div>
+</div>
+
+{% endblock content %}
+
+{% block js_scripts %}
+<script src="{% static 'js/load_upload_file.js' %}" crossorigin="anonymous"></script>
+{% endblock js_scripts %}
