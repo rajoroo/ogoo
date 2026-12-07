@@ -1,21 +1,67 @@
 services:
+  web:
+    build: .
+    container_name: django_app
+    command: >
+      sh -c "
+        uv run python manage.py migrate --noinput &&
+        uv run python manage.py collectstatic --noinput &&
+        uv run gunicorn ogoo_config.wsgi:application --bind 0.0.0.0:8000
+      "
+    ports:
+      - "8000:8000"
+    environment:
+      ORANGE_SECRET_KEY: ${ORANGE_SECRET_KEY}
+      ORANGE_DEBUG: ${ORANGE_DEBUG}
+      ORANGE_ALLOWED_HOSTS: ${ORANGE_ALLOWED_HOSTS}
+      ORANGE_DB_NAME: ${ORANGE_DB_NAME}
+      ORANGE_DB_USER: ${ORANGE_DB_USER}
+      ORANGE_DB_PASSWORD: ${ORANGE_DB_PASSWORD}
+      ORANGE_DB_HOST: db
+      ORANGE_DB_PORT: 5432
+      ORANGE_API_KEY: ${ORANGE_API_KEY}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  scheduler:
+    build: .
+    container_name: django_scheduler
+    command: uv run python manage.py run_apscheduler
+    environment:
+      ORANGE_SECRET_KEY: ${ORANGE_SECRET_KEY}
+      ORANGE_DEBUG: ${ORANGE_DEBUG}
+      ORANGE_DB_NAME: ${ORANGE_DB_NAME}
+      ORANGE_DB_USER: ${ORANGE_DB_USER}
+      ORANGE_DB_PASSWORD: ${ORANGE_DB_PASSWORD}
+      ORANGE_DB_HOST: db
+      ORANGE_DB_PORT: 5432
+      ORANGE_API_KEY: ${ORANGE_API_KEY}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
   db:
     image: postgres:17
-    container_name: django_postgres
-    restart: always
+    container_name: django_db
     environment:
-      POSTGRES_DB: mydatabase
-      POSTGRES_USER: myuser
-      POSTGRES_PASSWORD: mypassword
-    ports:
-      - "5432:5432"
+      POSTGRES_DB: ${ORANGE_DB_NAME}
+      POSTGRES_USER: ${ORANGE_DB_USER}
+      POSTGRES_PASSWORD: ${ORANGE_DB_PASSWORD}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U myuser -d mydatabase"]
+      test: ["CMD-SHELL", "pg_isready -U ${ORANGE_DB_USER} -d ${ORANGE_DB_NAME}"]
       interval: 5s
       timeout: 5s
       retries: 5
+    restart: unless-stopped
 
 volumes:
   postgres_data:

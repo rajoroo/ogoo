@@ -23,8 +23,8 @@ class Command(BaseCommand):
         scheduler.add_job(
             fetch_stock_data,
             "interval",
-            minutes=1,
-            id="job_5_minutes",
+            minutes=3,
+            id="job_3_minutes",
             replace_existing=True,
         )
 

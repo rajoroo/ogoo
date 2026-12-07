@@ -26,7 +26,7 @@ SECRET_KEY = os.environ["ORANGE_SECRET_KEY"]
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.getenv("ORANGE_DEBUG", "false").lower() in ("true", "1", "yes")
 
-ALLOWED_HOSTS = ["127.0.0.1"]
+ALLOWED_HOSTS = os.environ.get("ORANGE_ALLOWED_HOSTS", "localhost 127.0.0.1").split(" ")
 
 
 # Application definition
@@ -46,6 +46,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -79,7 +80,7 @@ WSGI_APPLICATION = "ogoo_config.wsgi.application"
 
 DATABASES = {
     "default": {
-        "ENGINE": os.getenv("ORANGE_DB_ENGINE"),
+        "ENGINE": "django.db.backends.postgresql",
         "NAME": os.getenv("ORANGE_DB_NAME"),
         "USER": os.getenv("ORANGE_DB_USER"),
         "PASSWORD": os.getenv("ORANGE_DB_PASSWORD"),
@@ -123,9 +124,19 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = "static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
 STATICFILES_DIRS = [
     BASE_DIR / "static",
 ]
+
+# Logging
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {"console": {"class": "logging.StreamHandler"}},
+    "loggers": {"": {"handlers": ["console"], "level": "INFO"}},
+}
+
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
@@ -136,6 +147,6 @@ MAILERS = {
     },
 }
 
-ORANGE_API_KEY = os.environ["ORANGE_API"]
+ORANGE_API_KEY = os.environ["ORANGE_API_KEY"]
 TELEGRAM_BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
 TELEGRAM_CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
