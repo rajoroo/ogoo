@@ -4,56 +4,187 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.0/css/all.min.css">
     <link href="{% static 'css/theme.css' %}" rel="stylesheet" crossorigin="anonymous">
     <link href="{% static 'css/common.css' %}" rel="stylesheet" crossorigin="anonymous">
     <link href="{% static 'css/style.css' %}" rel="stylesheet" crossorigin="anonymous">
-    <meta name="theme-color" content="#7952b3">
-    <style>
-        .fa,
-        .far,
-        .fas {
-            font-family: "Font Awesome 5 Free";
-        }
-        a.dashboard-nav-item:hover {color: #fff !important; font-size: 18px;}
-        .active {background: rgba(236, 238, 239, 0.3); font-size: 18px;}
-    </style>
-    {% block title %}
-    {% endblock title %}
+  <title>OGOO</title>
+  <style>
+    :root {
+      --bg: #f7f8f9;
+      --surface: #ffffff;
+      --text: #0d0d0d;
+      --muted: #76b852;
+      --accent: #76b852;
+      --border: #e6e0d8;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    body {
+      display: flex;
+      min-height: 100vh;
+      background-color: #f7f8f9;
+    }
+
+    /* Side Menu Styling */
+    .sidebar {
+      width: 250px;
+      background-color: #76b852;
+      color: #ffffff;
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100%;
+      padding-top: 20px;
+      transition: transform 0.3s ease;
+      z-index: 1000;
+    }
+
+    .sidebar h2 {
+      text-align: center;
+      margin-bottom: 24px;
+      font-size: 1.4rem;
+      letter-spacing: 1px;
+    }
+
+    .sidebar ul {
+      list-style: none;
+    }
+
+    .sidebar ul li a {
+      display: block;
+      padding: 14px 24px;
+      color: #ffffff;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .sidebar ul li a:hover,
+    .sidebar ul li a.active {
+      background-color: rgba(236, 238, 239, 0.3);
+      color: #ffffff;
+      border-left: 4px solid #ffffff;
+    }
+
+    /* Main Content Area */
+    .main-content {
+      margin-left: 250px;
+      padding: 30px;
+      width: 100%;
+      transition: margin-left 0.3s ease;
+    }
+
+    .menu-btn {
+      display: none;
+      background-color: #1e293b;
+      color: #ffffff;
+      border: none;
+      padding: 10px 15px;
+      font-size: 1rem;
+      cursor: pointer;
+      border-radius: 5px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      margin-top: 16px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      padding: 0.65rem 1.25rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      border: none;
+    }
+
+    button {
+      padding: 13.25px !important;
+    }
+
+
+    /* Responsive Behavior for Mobile/Tablets */
+    @media (max-width: 768px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .main-content {
+        margin-left: 0;
+      }
+
+      .menu-btn {
+        display: inline-block;
+      }
+    }
+  </style>
 </head>
+<body>
 
-<body translate="no">
-  <div class="dashboard">
-    <div class="dashboard-nav">
-        <header>
-            <a href="#!" class="menu-toggle"><i class="fas fa-bars"></i></a>
-            <a href="#" class="brand-logo"><i class="fas fa-anchor"></i>
-                <span>OROOSE</span>
-            </a>
-        </header>
-        <nav class="dashboard-nav-list">
-            {% show_menu_navbar page=active_page path=active_path %}
-          <div class="nav-item-divider"></div>
-          <a href="{% url 'logout' %}" class="dashboard-nav-item"><i class="fas fa-sign-out-alt"></i> Signout </a>
-        </nav>
-    </div>
-    <div class="dashboard-app">
-        <header class="dashboard-toolbar"><a href="#!" class="menu-toggle"><i class="fas fa-bars"></i></a></header>
-        <div class="dashboard-content">
-            <div class="container">
-                {% block content %}
-                {% endblock content %}
-            </div>
-        </div>
-    </div>
-</div>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.5.2/js/bootstrap.min.js"></script>
-    <script id="rendered-js" src="{% static 'js/theme_2_render.js' %}" crossorigin="anonymous"></script>
-    {% block js_scripts %}
-    {% endblock js_scripts %}
+  <!-- Side Menu -->
+  <nav class="sidebar" id="sidebar">
+    <h2>OGOO</h2>
+    <ul>
+      {% show_menu_navbar page=active_page path=active_path %}
+    </ul>
+  </nav>
+
+  <!-- Main Page Content -->
+  <main class="main-content">
+    <button class="menu-btn" onclick="toggleSidebar()">☰ Menu</button>
+    {% block content %}
+    {% endblock content %}
+  </main>
+
+  <script>
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+    }
+
+    // Highlight active link on click
+    const links = document.querySelectorAll('.sidebar ul li a');
+    links.forEach(link => {
+      link.addEventListener('click', function () {
+        links.forEach(l => l.classList.remove('active'));
+        this.classList.add('active');
+        // Auto-close sidebar on mobile after clicking a link
+        if (window.innerWidth <= 768) {
+          document.getElementById('sidebar').classList.remove('open');
+        }
+      });
+    });
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.5.2/js/bootstrap.min.js"></script>
+  {% block js_scripts %}
+  {% endblock js_scripts %}
+
 </body>
 </html>

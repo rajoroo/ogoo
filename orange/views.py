@@ -42,7 +42,7 @@ def configuration_page(request):
     kite = KiteConnect(api_key=settings.ORANGE_API_KEY)
     configs = ConfigData.objects.all()
     context = {
-        "active_page": "configuration",
+        "active_page": "config-view",
         "active_path": None,
         "configs": configs,
         "login_url": kite.login_url(),
@@ -114,7 +114,7 @@ def supertrend_page(request):
 
     context = {
         "title": "Supertrend",
-        "active_page": "supertrend_page",
+        "active_page": "supertrend-view",
         "cross_0_list": cross_0_qs,
         "cross_0_count": cross_0_qs.count(),
         "cross_2_list": cross_2_qs,
