@@ -24,7 +24,7 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("accounts/", include("django.contrib.auth.urls")),
     path("login/", views.login),
-    path("", views.supertrend_page, name="home-view"),
+    path("", views.home_page, name="home-view"),
     path("confs/", views.configuration_page, name="config-view"),
     path("sup_upload/", views.upload_supertrend_stocks, name="supertrend-upload"),
     path(

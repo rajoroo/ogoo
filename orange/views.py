@@ -31,6 +31,12 @@ def login(request):
 
 
 @login_required
+def home_page(request):
+    """Config page view"""
+    return render(request, "home.html", {})
+
+
+@login_required
 def configuration_page(request):
     """Config page view"""
     kite = KiteConnect(api_key=settings.ORANGE_API_KEY)

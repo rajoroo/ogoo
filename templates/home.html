@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orange Looms — Fabrics & Textiles</title>
+  <style>
+    :root {
+      --bg: #f7f8f9;
+      --surface: #ffffff;
+      --text: #0d0d0d;
+      --muted: #76b852;
+      --accent: #76b852;
+      --border: #e6e0d8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    nav a {
+      margin-left: 1.25rem;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      max-width: 1000px;
+      margin: 2.5rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 600px;
+      margin-bottom: 1.25rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      padding: 0.65rem 1.25rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .section {
+      max-width: 1000px;
+      margin: 2.5rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .section h2 {
+      margin-bottom: 1rem;
+      font-size: 1.4rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+    }
+
+    .card h3 {
+      margin-bottom: 0.35rem;
+      font-size: 1.1rem;
+    }
+
+    .price {
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 0.75rem;
+    }
+
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 3rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#">Orange Looms</a>
+    <nav>
+      <a href="#fabrics">Fabrics</a>
+      <a href="#visit">Visit Us</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Handwoven & Daily Fabrics by the Meter</h1>
+    <p>Quality cottons, linens, and festive weaves for tailoring, kurtas, shirts, and home furnishings.</p>
+    <a class="btn" href="#fabrics">Browse Fabrics</a>
+  </section>
+
+  <section id="fabrics" class="section">
+    <h2>Popular Fabrics</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>Pure Mulmul Cotton</h3>
+        <p>Soft, breathable weave ideal for summer wear and everyday kurtas.</p>
+        <div class="price">₹220 / meter</div>
+      </article>
+      <article class="card">
+        <h3>Handloom Linen Blend</h3>
+        <p>Crisp texture with natural drape for shirts, trousers, and dresses.</p>
+        <div class="price">₹380 / meter</div>
+      </article>
+      <article class="card">
+        <h3>Zari & Brocade</h3>
+        <p>Rich festive fabric suited for blouses, dupattas, and ethnic wear.</p>
+        <div class="price">₹650 / meter</div>
+      </article>
+    </div>
+  </section>
+
+  <section id="visit" class="section">
+    <h2>Visit & Order</h2>
+    <p>Open daily, 9:30 AM – 8:30 PM. Visit our branches for detailed enquiry</p>
+  </section>
+
+  <footer>
+    Orange Looms · Small Textile & Fabric Shop
+  </footer>
+</body>
+</html>
