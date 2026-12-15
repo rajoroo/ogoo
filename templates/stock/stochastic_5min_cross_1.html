@@ -1,0 +1,37 @@
+{% load static %}
+<div class="row">
+    <div class="col-12 col-sm-12">
+        <div class="card nifty-table">
+            <div class="card-header border-bottom">
+                <h3 class="card-title mb-0">Stochastic Cross Below 50</h3>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <div class="pt-3 txt-rt">
+                        <span>Total - {{ total_stock }} | Remaining to calculate - {{ to_calculate }} | Stock Count - {{ cross_below_50_count }}</span>
+                    </div>
+                    {% if cross_below_50_list %}
+                    <table class="green-table">
+                        <tr>
+                            <th>S.No</th>
+                            <th>Symbol</th>
+                            <th>Close</th>
+                            <th>Stochastic-K</th>
+                            <th>VWAP Bearish</th>
+                        </tr>
+                        {% for row in cross_below_50_list %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ row.symbol }}</td>
+                            <td>{{ row.close_0 }}</td>
+                            <td>{{ row.k_0 }}</td>
+                            <td>{% if row.vwap_below %}YES{% endif %}</td>
+                        </tr>
+                        {% endfor %}
+                    </table>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

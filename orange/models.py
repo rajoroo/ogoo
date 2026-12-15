@@ -146,7 +146,7 @@ class FiveMinuteCandles(CandleSticks):
 
     def generate_result(self, kite):
         to_date = date.today()
-        yesterday = to_date - timedelta(days=1)
+        yesterday = to_date + timedelta(days=1)
         from_date = yesterday - relativedelta(months=2)
         try:
             historical_data = kite.historical_data(
@@ -162,7 +162,7 @@ class FiveMinuteCandles(CandleSticks):
                 f"close_{i}": round(value, 2) for i, value in enumerate(last_10_close)
             }
 
-            last_10_stoch_k = df_stochastic["HA_K"].tail(10).iloc[::-1]
+            last_10_stoch_k = df_stochastic["HA_K_Smooth"].tail(10).iloc[::-1]
             stoch_k_dict = {
                 f"k_{i}": round(value, 2) for i, value in enumerate(last_10_stoch_k)
             }

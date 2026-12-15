@@ -12,6 +12,11 @@ def show_menu_navbar(page, path):
             "display_name": "Supertrend",
         },
         {
+            "name": "stochastic-view",
+            "icon": "fas fa-chart-line",
+            "display_name": "Stochastic",
+        },
+        {
             "name": "config-view",
             "icon": "fas fa-toolbox",
             "display_name": "Configuration",

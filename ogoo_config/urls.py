@@ -39,4 +39,5 @@ urlpatterns = [
         name="fetch-all-view",
     ),
     path("supertrend/", views.supertrend_page, name="supertrend-view"),
+    path("stochastic/", views.stochastic_page, name="stochastic-view"),
 ]

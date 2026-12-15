@@ -7,7 +7,7 @@ from kiteconnect import KiteConnect
 
 from orange.forms import UploadFileForm
 from orange.models import ConfigData, FiveMinuteCandles, HourlyCandles
-from orange.stock_fetch import supertrend_hourly_queryset
+from orange.stock_fetch import stoch_five_min_queryset, supertrend_hourly_queryset
 from orange.tools import get_kite_client, upload_stock_list_file
 
 MODEL_NAME: dict = {"hourly": HourlyCandles, "five_min": FiveMinuteCandles}
@@ -140,3 +140,25 @@ def supertrend_page(request):
         "total_stock": total_stock,
     }
     return render(request, "stock/supertrend_hourly_page.html", context)
+
+
+@login_required
+def stochastic_page(request):
+    """Supertrend Hourly View"""
+    qs = stoch_five_min_queryset()
+    cross_above_50_qs = qs.filter(cross_above_50=True)
+    cross_below_50_qs = qs.filter(cross_below_50=True)
+    to_calculate = FiveMinuteCandles.objects.filter(is_fetched=False).count()
+    total_stock = FiveMinuteCandles.objects.all().count()
+
+    context = {
+        "title": "Stochastic",
+        "active_page": "stochastic-view",
+        "cross_above_50_list": cross_above_50_qs,
+        "cross_above_50_count": cross_above_50_qs.count(),
+        "cross_below_50_list": cross_below_50_qs,
+        "cross_below_50_count": cross_below_50_qs.count(),
+        "to_calculate": to_calculate,
+        "total_stock": total_stock,
+    }
+    return render(request, "stock/stochastic_5min_page.html", context)

@@ -120,8 +120,11 @@ def heikin_ashi_stochastic(df, k_period=14, d_period=3):
 
     df["HA_K"] = ((df["HA_Close"] - lowest_low) / (highest_high - lowest_low)) * 100
 
-    df["HA_D"] = df["HA_K"].rolling(window=d_period).mean()
-    df["HA_K_Smooth"] = df["HA_D"].rolling(3).mean()
+    # Slow %K
+    df["HA_K_Smooth"] = df["HA_K"].rolling(d_period).mean()
+
+    # Slow %D
+    df["HA_D"] = df["HA_K_Smooth"].rolling(d_period).mean()
     return df
 
 
@@ -132,6 +135,9 @@ def heikin_ashi_vwap(df):
 
     df["TP_Volume"] = df["Typical_Price"] * df["volume"]
 
-    df["HA_VWAP"] = df["TP_Volume"].cumsum() / df["volume"].cumsum()
+    df["Date"] = df["date"].dt.date
 
+    grouped = df.groupby("Date")
+
+    df["HA_VWAP"] = grouped["TP_Volume"].cumsum() / grouped["volume"].cumsum()
     return df
