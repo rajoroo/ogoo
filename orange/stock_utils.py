@@ -110,3 +110,28 @@ def heikin_ashi_supertrend(df, period=7, multiplier=3):
     df.loc[(direction == -1) & (direction.shift(1) == 1), "Signal"] = "SELL"
 
     return df
+
+
+def heikin_ashi_stochastic(df, k_period=14, d_period=3):
+    df = df.copy()
+
+    lowest_low = df["HA_Low"].rolling(window=k_period).min()
+    highest_high = df["HA_High"].rolling(window=k_period).max()
+
+    df["HA_K"] = ((df["HA_Close"] - lowest_low) / (highest_high - lowest_low)) * 100
+
+    df["HA_D"] = df["HA_K"].rolling(window=d_period).mean()
+    df["HA_K_Smooth"] = df["HA_D"].rolling(3).mean()
+    return df
+
+
+def heikin_ashi_vwap(df):
+    df = df.copy()
+
+    df["Typical_Price"] = (df["HA_High"] + df["HA_Low"] + df["HA_Close"]) / 3
+
+    df["TP_Volume"] = df["Typical_Price"] * df["volume"]
+
+    df["HA_VWAP"] = df["TP_Volume"].cumsum() / df["volume"].cumsum()
+
+    return df

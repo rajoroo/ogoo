@@ -3,7 +3,12 @@ from datetime import date, timedelta
 import pandas as pd
 from django.db import models
 
-from orange.stock_utils import heikin_ashi, heikin_ashi_supertrend
+from orange.stock_utils import (
+    heikin_ashi,
+    heikin_ashi_stochastic,
+    heikin_ashi_supertrend,
+    heikin_ashi_vwap,
+)
 
 
 class ConfigData(models.Model):
@@ -87,6 +92,91 @@ class HourlyCandles(CandleSticks):
                 f"sup_{i}": round(value, 2) for i, value in enumerate(last_10_sup)
             }
             all_data = close_dict | sup_dict
+            for attr, value in all_data.items():
+                setattr(self, attr, value)
+            self.is_fetched = True
+            self.save()
+        except Exception:
+            print("---Fail---{}".format(self.symbol))
+            self.is_fetched = True
+            self.save()
+        return None
+
+
+class FiveMinuteCandles(CandleSticks):
+    close_0 = models.FloatField(verbose_name="Close 0", null=True, blank=True)
+    close_1 = models.FloatField(verbose_name="Close 1", null=True, blank=True)
+    close_2 = models.FloatField(verbose_name="Close 2", null=True, blank=True)
+    close_3 = models.FloatField(verbose_name="Close 3", null=True, blank=True)
+    close_4 = models.FloatField(verbose_name="Close 4", null=True, blank=True)
+    close_5 = models.FloatField(verbose_name="Close 5", null=True, blank=True)
+    k_0 = models.FloatField(verbose_name="K 0", null=True, blank=True)
+    k_1 = models.FloatField(verbose_name="K 1", null=True, blank=True)
+    k_2 = models.FloatField(verbose_name="K 2", null=True, blank=True)
+    k_3 = models.FloatField(verbose_name="K 3", null=True, blank=True)
+    k_4 = models.FloatField(verbose_name="K 4", null=True, blank=True)
+    k_5 = models.FloatField(verbose_name="K 5", null=True, blank=True)
+    d_0 = models.FloatField(verbose_name="D 0", null=True, blank=True)
+    d_1 = models.FloatField(verbose_name="D 1", null=True, blank=True)
+    d_2 = models.FloatField(verbose_name="D 2", null=True, blank=True)
+    d_3 = models.FloatField(verbose_name="D 3", null=True, blank=True)
+    d_4 = models.FloatField(verbose_name="D 4", null=True, blank=True)
+    d_5 = models.FloatField(verbose_name="D 5", null=True, blank=True)
+    vwap_0 = models.FloatField(verbose_name="VWAP 0", null=True, blank=True)
+    vwap_1 = models.FloatField(verbose_name="VWAP 1", null=True, blank=True)
+    vwap_2 = models.FloatField(verbose_name="VWAP 2", null=True, blank=True)
+    vwap_3 = models.FloatField(verbose_name="VWAP 3", null=True, blank=True)
+    vwap_4 = models.FloatField(verbose_name="VWAP 4", null=True, blank=True)
+    vwap_5 = models.FloatField(verbose_name="VWAP 5", null=True, blank=True)
+
+    objects = models.Manager()
+
+    class Meta:
+        ordering = ["symbol"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["symbol"], name="%(app_label)s_%(class)s_unique_stock"
+            )
+        ]
+
+    def __str__(self):
+        """String representation of trend"""
+        return self.symbol
+
+    def generate_result(self, kite):
+        to_date = date.today()
+        yesterday = to_date - timedelta(days=1)
+        from_date = yesterday.replace(year=yesterday.year - 1)
+        try:
+            historical_data = kite.historical_data(
+                self.instrument, from_date, to_date, "5minute"
+            )
+            df = pd.DataFrame(historical_data)
+            df_ha = heikin_ashi(df)
+            df_stochastic = heikin_ashi_stochastic(df_ha)
+            df_vwap = heikin_ashi_vwap(df_ha)
+
+            last_10_close = df_stochastic["HA_Close"].tail(10).iloc[::-1]
+            close_dict = {
+                f"close_{i}": round(value, 2) for i, value in enumerate(last_10_close)
+            }
+
+            last_10_stoch_k = df_stochastic["HA_K"].tail(10).iloc[::-1]
+            stoch_k_dict = {
+                f"k_{i}": round(value, 2) for i, value in enumerate(last_10_stoch_k)
+            }
+
+            last_10_stoch_d = df_stochastic["HA_D"].tail(10).iloc[::-1]
+            stoch_d_dict = {
+                f"d_{i}": round(value, 2) for i, value in enumerate(last_10_stoch_d)
+            }
+
+            last_10_vwap = df_vwap["HA_VWAP"].tail(10).iloc[::-1]
+            vwap_dict = {
+                f"vwap_{i}": round(value, 2) for i, value in enumerate(last_10_vwap)
+            }
+
+            all_data = close_dict | stoch_k_dict | stoch_d_dict | vwap_dict
             for attr, value in all_data.items():
                 setattr(self, attr, value)
             self.is_fetched = True
