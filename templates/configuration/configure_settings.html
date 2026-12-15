@@ -32,8 +32,8 @@
                     <div class="btn-list">
                         <button type="button" class="btn btn-primary modal_act" trigger-url="{% url 'upload-view' 'hourly' %}" data-toggle="modal" data-target="#modal_popup_area">Upload Stocks</button>
                         <a href="{% url 'instrument-view' 'hourly' %}" class="btn btn-outline-success" role="button">Get Instruments</a>
-                        <a href="{% url 'supertrend-data' %}" class="btn btn-primary">Fetch Supertrend Data</a>
-                        <a href="{% url 'supertrend-data-all' %}" class="btn btn-primary">Fetch All Supertrend Data</a>
+                        <a href="{% url 'fetch-view' 'hourly' %}" class="btn btn-primary">Fetch Supertrend Data</a>
+                        <a href="{% url 'fetch-all-view' 'hourly' %}" class="btn btn-primary">Fetch All Supertrend Data</a>
                     </div>
                 </div>
             </div>
@@ -50,8 +50,8 @@
                     <div class="btn-list">
                         <button type="button" class="btn btn-primary modal_act" trigger-url="{% url 'upload-view' 'five_min' %}" data-toggle="modal" data-target="#modal_popup_area">Upload Stocks</button>
                         <a href="{% url 'instrument-view' 'five_min' %}" class="btn btn-outline-success" role="button">Get Instruments</a>
-                        <a href="{% url 'supertrend-data' %}" class="btn btn-primary">Fetch Supertrend Data</a>
-                        <a href="{% url 'supertrend-data-all' %}" class="btn btn-primary">Fetch All Supertrend Data</a>
+                        <a href="{% url 'fetch-view' 'five_min' %}" class="btn btn-primary">Fetch 5 Min Data</a>
+                        <a href="{% url 'fetch-all-view' 'five_min' %}" class="btn btn-primary">Fetch All 5 Min Data</a>
                     </div>
                 </div>
             </div>

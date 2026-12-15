@@ -101,13 +101,16 @@ def stock_instrument(request, model_name):
 
 
 @login_required
-def fetch_supertrend_data(request, fetch_type=None):
+def fetch_data(request, model_name, fetch_type=None):
     """Fetch supertrend data"""
+    model_object = MODEL_NAME.get(model_name, False)
+    if not model_object:
+        raise Exception("Model name not found")
     kite = get_kite_client()
     if fetch_type == "all":
-        recs = HourlyCandles.objects.all()
+        recs = model_object.objects.all()
     else:
-        recs = HourlyCandles.objects.filter(is_fetched=False).all()
+        recs = model_object.objects.filter(is_fetched=False).all()
     for rec in recs:
         print(rec.symbol)
         rec.generate_result(kite)

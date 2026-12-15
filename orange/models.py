@@ -1,6 +1,7 @@
 from datetime import date, timedelta
 
 import pandas as pd
+from dateutil.relativedelta import relativedelta
 from django.db import models
 
 from orange.stock_utils import (
@@ -146,7 +147,7 @@ class FiveMinuteCandles(CandleSticks):
     def generate_result(self, kite):
         to_date = date.today()
         yesterday = to_date - timedelta(days=1)
-        from_date = yesterday.replace(year=yesterday.year - 1)
+        from_date = yesterday - relativedelta(months=2)
         try:
             historical_data = kite.historical_data(
                 self.instrument, from_date, to_date, "5minute"

@@ -31,12 +31,12 @@ urlpatterns = [
     path(
         "instrument/<str:model_name>/", views.stock_instrument, name="instrument-view"
     ),
-    path("sup_data/", views.fetch_supertrend_data, name="supertrend-data"),
+    path("fetch/<str:model_name>/", views.fetch_data, name="fetch-view"),
     path(
-        "sup_all_data/",
-        views.fetch_supertrend_data,
+        "fetch_all/<str:model_name>/",
+        views.fetch_data,
         {"fetch_type": "all"},
-        name="supertrend-data-all",
+        name="fetch-all-view",
     ),
     path("supertrend/", views.supertrend_page, name="supertrend-view"),
 ]
