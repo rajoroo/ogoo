@@ -6,9 +6,11 @@ from django.shortcuts import redirect, render
 from kiteconnect import KiteConnect
 
 from orange.forms import UploadFileForm
-from orange.models import ConfigData, HourlyCandles
+from orange.models import ConfigData, FiveMinuteCandles, HourlyCandles
 from orange.stock_fetch import supertrend_hourly_queryset
 from orange.tools import get_kite_client, upload_stock_list_file
+
+MODEL_NAME: dict = {"hourly": HourlyCandles, "five_min": FiveMinuteCandles}
 
 
 @login_required
@@ -63,7 +65,10 @@ def upload_stocks(request, model_name):
     if request.method == "POST":
         form = UploadFileForm(request.POST, request.FILES)
         if form.is_valid():
-            upload_stock_list_file(form.cleaned_data["file"], model_name)
+            model_object = MODEL_NAME.get(model_name, False)
+            if not model_object:
+                raise Exception("Model name not found")
+            upload_stock_list_file(form.cleaned_data["file"], model_object)
             return redirect("config-view")
     else:
         form = UploadFileForm()
@@ -75,12 +80,15 @@ def upload_stocks(request, model_name):
 
 
 @login_required
-def get_supertrend_instruments(request):
+def stock_instrument(request, model_name):
     """Update supertrend stocks instrument"""
     kite = get_kite_client()
     nse = kite.instruments("NSE")
     nse_data = pd.DataFrame(nse)
-    recs = HourlyCandles.objects.all()
+    model_object = MODEL_NAME.get(model_name, False)
+    if not model_object:
+        raise Exception("Model name not found")
+    recs = model_object.objects.all()
     for rec in recs:
         try:
             rec.instrument = nse_data[
@@ -88,7 +96,7 @@ def get_supertrend_instruments(request):
             ].instrument_token.values[0]
         except Exception:
             print("---Fail---{}".format(rec.symbol))
-    HourlyCandles.objects.bulk_update(recs, ["instrument"], batch_size=1000)
+    model_object.objects.bulk_update(recs, ["instrument"], batch_size=1000)
     return redirect("config-view")
 
 

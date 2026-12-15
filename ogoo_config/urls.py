@@ -29,9 +29,7 @@ urlpatterns = [
     path("confs/", views.configuration_page, name="config-view"),
     path("upload/<str:model_name>/", views.upload_stocks, name="upload-view"),
     path(
-        "sup_instruments/",
-        views.get_supertrend_instruments,
-        name="supertrend-instrument",
+        "instrument/<str:model_name>/", views.stock_instrument, name="instrument-view"
     ),
     path("sup_data/", views.fetch_supertrend_data, name="supertrend-data"),
     path(

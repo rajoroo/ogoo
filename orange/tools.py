@@ -6,8 +6,6 @@ from kiteconnect import KiteConnect
 
 from orange.models import ConfigData, FiveMinuteCandles, HourlyCandles
 
-MODEL_NAME: dict = {"hourly": HourlyCandles, "five_min": FiveMinuteCandles}
-
 
 def get_kite_client():
     """Returns a kite client object"""
@@ -18,13 +16,9 @@ def get_kite_client():
     return kite
 
 
-def upload_stock_list_file(csv_file, model_name):
+def upload_stock_list_file(csv_file, model_object):
     stream = io.StringIO(csv_file.read().decode("utf-8"))
     df = pd.read_csv(stream)
-    model_object = MODEL_NAME.get(model_name, False)
-    if not model_object:
-        raise Exception("Model name not found")
-
     model_object.objects.all().delete()
 
     configs = [
