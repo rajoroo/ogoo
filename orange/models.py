@@ -13,10 +13,9 @@ class ConfigData(models.Model):
     )
 
 
-class SupertrendHourly(models.Model):
+class CandleSticks(models.Model):
     created_date = models.DateField(verbose_name="Created Date", auto_now_add=True)
     updated_date = models.DateField(verbose_name="Updated Date", auto_now=True)
-
     symbol = models.CharField(max_length=50, verbose_name="Symbol")
     instrument = models.CharField(
         max_length=50, verbose_name="Instrument", null=True, blank=True
@@ -24,8 +23,13 @@ class SupertrendHourly(models.Model):
     is_instrument_fetched = models.BooleanField(
         verbose_name="Is Instrument Fetched", default=False
     )
-
     is_fetched = models.BooleanField(verbose_name="Is Fetched", default=False)
+
+    class Meta:
+        abstract = True
+
+
+class SupertrendHourly(CandleSticks):
     close_0 = models.FloatField(verbose_name="Close 0", null=True, blank=True)
     close_1 = models.FloatField(verbose_name="Close 1", null=True, blank=True)
     close_2 = models.FloatField(verbose_name="Close 2", null=True, blank=True)
