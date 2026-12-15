@@ -6,7 +6,7 @@ from django.shortcuts import redirect, render
 from kiteconnect import KiteConnect
 
 from orange.forms import UploadFileForm
-from orange.models import ConfigData, SupertrendHourly
+from orange.models import ConfigData, HourlyCandles
 from orange.stock_fetch import supertrend_hourly_queryset
 from orange.tools import get_kite_client, upload_stock_list_file
 
@@ -83,7 +83,7 @@ def get_supertrend_instruments(request):
     kite = get_kite_client()
     nse = kite.instruments("NSE")
     nse_data = pd.DataFrame(nse)
-    recs = SupertrendHourly.objects.all()
+    recs = HourlyCandles.objects.all()
     for rec in recs:
         try:
             rec.instrument = nse_data[
@@ -91,7 +91,7 @@ def get_supertrend_instruments(request):
             ].instrument_token.values[0]
         except Exception:
             print("---Fail---{}".format(rec.symbol))
-    SupertrendHourly.objects.bulk_update(recs, ["instrument"], batch_size=1000)
+    HourlyCandles.objects.bulk_update(recs, ["instrument"], batch_size=1000)
     return redirect("config-view")
 
 
@@ -100,9 +100,9 @@ def fetch_supertrend_data(request, fetch_type=None):
     """Fetch supertrend data"""
     kite = get_kite_client()
     if fetch_type == "all":
-        recs = SupertrendHourly.objects.all()
+        recs = HourlyCandles.objects.all()
     else:
-        recs = SupertrendHourly.objects.filter(is_fetched=False).all()
+        recs = HourlyCandles.objects.filter(is_fetched=False).all()
     for rec in recs:
         print(rec.symbol)
         rec.generate_result(kite)
@@ -116,8 +116,8 @@ def supertrend_page(request):
     cross_0_qs = qs.filter(cross_0=True)
     cross_2_qs = qs.filter(cross_2=True)
     cross_9_qs = qs.filter(cross_9=True)
-    to_calculate = SupertrendHourly.objects.filter(is_fetched=False).count()
-    total_stock = SupertrendHourly.objects.all().count()
+    to_calculate = HourlyCandles.objects.filter(is_fetched=False).count()
+    total_stock = HourlyCandles.objects.all().count()
 
     context = {
         "title": "Supertrend",

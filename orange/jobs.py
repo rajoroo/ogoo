@@ -3,7 +3,7 @@ from html import escape
 
 from django.utils import timezone
 
-from orange.models import ConfigData, SupertrendHourly
+from orange.models import ConfigData, HourlyCandles
 from orange.stock_fetch import supertrend_hourly_queryset
 from orange.telegram_util import send_telegram_message
 from orange.tools import get_kite_client
@@ -14,11 +14,11 @@ def fetch_stock_data():
     now = datetime.now()
 
     if now.weekday() < 5 and time(9, 0) <= now.time() <= time(16, 0):
-        recs = SupertrendHourly.objects.filter(is_fetched=False)
+        recs = HourlyCandles.objects.filter(is_fetched=False)
 
         if now.minute < 20:
             print("Reset supertrend time:", datetime.now())
-            SupertrendHourly.objects.all().update(is_fetched=False)
+            HourlyCandles.objects.all().update(is_fetched=False)
 
         if now.minute >= 20 and recs.exists():
             config_obj, _ = ConfigData.objects.get_or_create(name="access_token")
@@ -30,7 +30,7 @@ def fetch_stock_data():
                     rec.generate_result(kite)
 
                 # Check remaining records
-                if not SupertrendHourly.objects.filter(is_fetched=False).exists():
+                if not HourlyCandles.objects.filter(is_fetched=False).exists():
                     qs = supertrend_hourly_queryset()
                     cross_0_qs = qs.filter(cross_0=True).values_list(
                         "symbol", flat=True

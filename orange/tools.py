@@ -4,7 +4,7 @@ import pandas as pd
 from django.conf import settings
 from kiteconnect import KiteConnect
 
-from orange.models import ConfigData, SupertrendHourly
+from orange.models import ConfigData, HourlyCandles
 
 
 def get_kite_client():
@@ -19,12 +19,12 @@ def get_kite_client():
 def upload_stock_list_file(csv_file):
     stream = io.StringIO(csv_file.read().decode("utf-8"))
     df = pd.read_csv(stream)
-    SupertrendHourly.objects.all().delete()
+    HourlyCandles.objects.all().delete()
 
     configs = [
-        SupertrendHourly(
+        HourlyCandles(
             symbol=row["Symbols"],
         )
         for index, row in df.iterrows()
     ]
-    SupertrendHourly.objects.bulk_create(configs)
+    HourlyCandles.objects.bulk_create(configs)

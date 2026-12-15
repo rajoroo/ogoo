@@ -7,11 +7,11 @@ from django.db.models import (
     When,
 )
 
-from orange.models import SupertrendHourly
+from orange.models import HourlyCandles
 
 
 def supertrend_hourly_queryset():
-    return SupertrendHourly.objects.filter(
+    return HourlyCandles.objects.filter(
         is_fetched=True,
     ).annotate(
         cross_0=Case(

@@ -29,7 +29,7 @@ class CandleSticks(models.Model):
         abstract = True
 
 
-class SupertrendHourly(CandleSticks):
+class HourlyCandles(CandleSticks):
     close_0 = models.FloatField(verbose_name="Close 0", null=True, blank=True)
     close_1 = models.FloatField(verbose_name="Close 1", null=True, blank=True)
     close_2 = models.FloatField(verbose_name="Close 2", null=True, blank=True)
