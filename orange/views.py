@@ -58,22 +58,19 @@ def configuration_page(request):
 
 
 @login_required
-def upload_supertrend_stocks(request):
+def upload_stocks(request, model_name):
     """Upload supertrend stocks symbols"""
     if request.method == "POST":
         form = UploadFileForm(request.POST, request.FILES)
         if form.is_valid():
-            upload_stock_list_file(form.cleaned_data["file"])
+            upload_stock_list_file(form.cleaned_data["file"], model_name)
             return redirect("config-view")
     else:
         form = UploadFileForm()
     return render(
         request,
         "configuration/stock_file_upload.html",
-        {
-            "form": form,
-            "title": "Upload Stocks List",
-        },
+        {"form": form, "title": "Upload Stocks List", "model_name": model_name},
     )
 
 

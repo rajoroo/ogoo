@@ -27,7 +27,7 @@ urlpatterns = [
     path("logout/", views.ogoo_logout, name="logout-view"),
     path("", views.home_page, name="home-view"),
     path("confs/", views.configuration_page, name="config-view"),
-    path("sup_upload/", views.upload_supertrend_stocks, name="supertrend-upload"),
+    path("upload/<str:model_name>/", views.upload_stocks, name="upload-view"),
     path(
         "sup_instruments/",
         views.get_supertrend_instruments,

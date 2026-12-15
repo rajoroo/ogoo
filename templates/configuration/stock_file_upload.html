@@ -2,7 +2,7 @@
     <h5 class="modal-title" id="exampleModalLabel">{{ title }}</h5>
 </div>
 <div class="modal-body">
-    <form method="post" action="{% url 'supertrend-upload' %}" enctype="multipart/form-data">
+    <form method="post" action="{% url 'upload-view' model_name %}" enctype="multipart/form-data">
         {% csrf_token %}
         <input type="file" name="file">
         <button type="submit" class="btn btn-primary">Upload</button>

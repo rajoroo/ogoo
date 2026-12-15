@@ -4,7 +4,9 @@ import pandas as pd
 from django.conf import settings
 from kiteconnect import KiteConnect
 
-from orange.models import ConfigData, HourlyCandles
+from orange.models import ConfigData, FiveMinuteCandles, HourlyCandles
+
+MODEL_NAME: dict = {"hourly": HourlyCandles, "five_min": FiveMinuteCandles}
 
 
 def get_kite_client():
@@ -16,15 +18,19 @@ def get_kite_client():
     return kite
 
 
-def upload_stock_list_file(csv_file):
+def upload_stock_list_file(csv_file, model_name):
     stream = io.StringIO(csv_file.read().decode("utf-8"))
     df = pd.read_csv(stream)
-    HourlyCandles.objects.all().delete()
+    model_object = MODEL_NAME.get(model_name, False)
+    if not model_object:
+        raise Exception("Model name not found")
+
+    model_object.objects.all().delete()
 
     configs = [
-        HourlyCandles(
+        model_object(
             symbol=row["Symbols"],
         )
         for index, row in df.iterrows()
     ]
-    HourlyCandles.objects.bulk_create(configs)
+    model_object.objects.bulk_create(configs)
