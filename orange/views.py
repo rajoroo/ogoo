@@ -1,5 +1,6 @@
 import pandas as pd
 from django.conf import settings
+from django.contrib.auth import logout
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
 from kiteconnect import KiteConnect
@@ -28,6 +29,12 @@ def login(request):
         return redirect("home-view")
 
     return render(request, "login.html", {})
+
+
+@login_required
+def ogoo_logout(request):
+    logout(request)
+    return redirect("home-view")
 
 
 @login_required

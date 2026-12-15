@@ -25,7 +25,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: Arial, sans-serif;
+      font-family: Poppins, sans-serif;
     }
 
     button,
@@ -131,7 +131,7 @@
     }
 
     button {
-      padding: 13.25px !important;
+      padding: 8.3px !important;
     }
 
 
@@ -159,7 +159,7 @@
 
   <!-- Side Menu -->
   <nav class="sidebar" id="sidebar">
-    <h2>OGOO</h2>
+    <h2><i class="fas fa-running" aria-hidden="true"></i>OGOO</h2>
     <ul>
       {% show_menu_navbar page=active_page path=active_path %}
     </ul>
@@ -168,8 +168,10 @@
   <!-- Main Page Content -->
   <main class="main-content">
     <button class="menu-btn" onclick="toggleSidebar()">☰ Menu</button>
+    <div class="container">
     {% block content %}
     {% endblock content %}
+    </div>
   </main>
 
   <script>
