@@ -60,14 +60,12 @@ def configuration_page(request):
 
 
 @login_required
-def upload_stocks(request, model_name):
+def upload_stocks(request):
     """Upload supertrend stocks symbols"""
     if request.method == "POST":
         form = UploadFileForm(request.POST, request.FILES)
         if form.is_valid():
-            model_object = MODEL_NAME.get(model_name, False)
-            if not model_object:
-                raise Exception("Model name not found")
+            model_object = MODEL_NAME.get(form.cleaned_data["model_name"])
             upload_stock_list_file(form.cleaned_data["file"], model_object)
             return redirect("config-view")
     else:
@@ -75,29 +73,8 @@ def upload_stocks(request, model_name):
     return render(
         request,
         "configuration/stock_file_upload.html",
-        {"form": form, "title": "Upload Stocks List", "model_name": model_name},
+        {"form": form, "title": "Upload Stocks List"},
     )
-
-
-@login_required
-def stock_instrument(request, model_name):
-    """Update supertrend stocks instrument"""
-    kite = get_kite_client()
-    nse = kite.instruments("NSE")
-    nse_data = pd.DataFrame(nse)
-    model_object = MODEL_NAME.get(model_name, False)
-    if not model_object:
-        raise Exception("Model name not found")
-    recs = model_object.objects.all()
-    for rec in recs:
-        try:
-            rec.instrument = nse_data[
-                nse_data.tradingsymbol == rec.symbol
-            ].instrument_token.values[0]
-        except Exception:
-            print("---Fail---{}".format(rec.symbol))
-    model_object.objects.bulk_update(recs, ["instrument"], batch_size=1000)
-    return redirect("config-view")
 
 
 @login_required

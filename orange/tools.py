@@ -17,14 +17,33 @@ def get_kite_client():
 
 
 def upload_stock_list_file(csv_file, model_object):
+    # Read CSV
     stream = io.StringIO(csv_file.read().decode("utf-8"))
     df = pd.read_csv(stream)
-    model_object.objects.all().delete()
 
+    # Remove duplicates and empty symbols
+    symbols = df["Symbols"].dropna().unique().tolist()
+
+    # Fetch NSE instruments
+    kite = get_kite_client()
+    nse = kite.instruments("NSE")
+
+    # Create symbol-to-instrument dictionary
+    instrument_map = {item["tradingsymbol"]: item["instrument_token"] for item in nse}
+
+    # Prepare database objects
     configs = [
         model_object(
-            symbol=row["Symbols"],
+            symbol=symbol,
+            instrument=instrument_map.get(symbol),
         )
-        for index, row in df.iterrows()
+        for symbol in symbols
     ]
-    model_object.objects.bulk_create(configs)
+
+    # Replace existing records
+    model_object.objects.all().delete()
+
+    model_object.objects.bulk_create(
+        configs,
+        batch_size=1000,
+    )
