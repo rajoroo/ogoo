@@ -31,11 +31,7 @@ class CandleSticks(models.Model):
     )
     is_fetched = models.BooleanField(verbose_name="Is Fetched", default=False)
 
-    class Meta:
-        abstract = True
-
-
-class HourlyCandles(CandleSticks):
+    # Heikinashi
     close_0 = models.FloatField(verbose_name="Close 0", null=True, blank=True)
     close_1 = models.FloatField(verbose_name="Close 1", null=True, blank=True)
     close_2 = models.FloatField(verbose_name="Close 2", null=True, blank=True)
@@ -46,6 +42,8 @@ class HourlyCandles(CandleSticks):
     close_7 = models.FloatField(verbose_name="Close 7", null=True, blank=True)
     close_8 = models.FloatField(verbose_name="Close 8", null=True, blank=True)
     close_9 = models.FloatField(verbose_name="Close 9", null=True, blank=True)
+
+    # Supertrend
     sup_0 = models.FloatField(verbose_name="Supertrend 0", null=True, blank=True)
     sup_1 = models.FloatField(verbose_name="Supertrend 1", null=True, blank=True)
     sup_2 = models.FloatField(verbose_name="Supertrend 2", null=True, blank=True)
@@ -57,24 +55,60 @@ class HourlyCandles(CandleSticks):
     sup_8 = models.FloatField(verbose_name="Supertrend 8", null=True, blank=True)
     sup_9 = models.FloatField(verbose_name="Supertrend 9", null=True, blank=True)
 
+    # Stochastic
+    k_0 = models.FloatField(verbose_name="K 0", null=True, blank=True)
+    k_1 = models.FloatField(verbose_name="K 1", null=True, blank=True)
+    k_2 = models.FloatField(verbose_name="K 2", null=True, blank=True)
+    k_3 = models.FloatField(verbose_name="K 3", null=True, blank=True)
+    k_4 = models.FloatField(verbose_name="K 4", null=True, blank=True)
+    k_5 = models.FloatField(verbose_name="K 5", null=True, blank=True)
+    k_6 = models.FloatField(verbose_name="K 6", null=True, blank=True)
+    k_7 = models.FloatField(verbose_name="K 7", null=True, blank=True)
+    k_8 = models.FloatField(verbose_name="K 8", null=True, blank=True)
+    k_9 = models.FloatField(verbose_name="K 9", null=True, blank=True)
+    d_0 = models.FloatField(verbose_name="D 0", null=True, blank=True)
+    d_1 = models.FloatField(verbose_name="D 1", null=True, blank=True)
+    d_2 = models.FloatField(verbose_name="D 2", null=True, blank=True)
+    d_3 = models.FloatField(verbose_name="D 3", null=True, blank=True)
+    d_4 = models.FloatField(verbose_name="D 4", null=True, blank=True)
+    d_5 = models.FloatField(verbose_name="D 5", null=True, blank=True)
+    d_6 = models.FloatField(verbose_name="D 6", null=True, blank=True)
+    d_7 = models.FloatField(verbose_name="D 7", null=True, blank=True)
+    d_8 = models.FloatField(verbose_name="D 8", null=True, blank=True)
+    d_9 = models.FloatField(verbose_name="D 9", null=True, blank=True)
+
+    # Vwap
+    vwap_0 = models.FloatField(verbose_name="VWAP 0", null=True, blank=True)
+    vwap_1 = models.FloatField(verbose_name="VWAP 1", null=True, blank=True)
+    vwap_2 = models.FloatField(verbose_name="VWAP 2", null=True, blank=True)
+    vwap_3 = models.FloatField(verbose_name="VWAP 3", null=True, blank=True)
+    vwap_4 = models.FloatField(verbose_name="VWAP 4", null=True, blank=True)
+    vwap_5 = models.FloatField(verbose_name="VWAP 5", null=True, blank=True)
+    vwap_6 = models.FloatField(verbose_name="VWAP 6", null=True, blank=True)
+    vwap_7 = models.FloatField(verbose_name="VWAP 7", null=True, blank=True)
+    vwap_8 = models.FloatField(verbose_name="VWAP 8", null=True, blank=True)
+    vwap_9 = models.FloatField(verbose_name="VWAP 9", null=True, blank=True)
+
     objects = models.Manager()
 
     class Meta:
-        ordering = ["symbol"]
-        constraints = [
-            models.UniqueConstraint(
-                fields=["symbol"], name="%(app_label)s_%(class)s_unique_stock"
-            )
-        ]
+        abstract = True
 
     def __str__(self):
         """String representation of trend"""
         return self.symbol
 
-    def generate_result(self, kite):
+    def get_date(self):
         to_date = date.today()
         yesterday = to_date - timedelta(days=1)
         from_date = yesterday.replace(year=yesterday.year - 1)
+        return from_date.to_date
+
+    def get_duration(self):
+        return "60minute"
+
+    def generate_result(self, kite):
+        from_date, to_date = self.get_date()
         try:
             historical_data = kite.historical_data(
                 self.instrument, from_date, to_date, "60minute"
@@ -92,75 +126,6 @@ class HourlyCandles(CandleSticks):
             sup_dict = {
                 f"sup_{i}": round(value, 2) for i, value in enumerate(last_10_sup)
             }
-            all_data = close_dict | sup_dict
-            for attr, value in all_data.items():
-                setattr(self, attr, value)
-            self.is_fetched = True
-            self.save()
-        except Exception:
-            print("---Fail---{}".format(self.symbol))
-            self.is_fetched = True
-            self.save()
-        return None
-
-
-class FiveMinuteCandles(CandleSticks):
-    close_0 = models.FloatField(verbose_name="Close 0", null=True, blank=True)
-    close_1 = models.FloatField(verbose_name="Close 1", null=True, blank=True)
-    close_2 = models.FloatField(verbose_name="Close 2", null=True, blank=True)
-    close_3 = models.FloatField(verbose_name="Close 3", null=True, blank=True)
-    close_4 = models.FloatField(verbose_name="Close 4", null=True, blank=True)
-    close_5 = models.FloatField(verbose_name="Close 5", null=True, blank=True)
-    k_0 = models.FloatField(verbose_name="K 0", null=True, blank=True)
-    k_1 = models.FloatField(verbose_name="K 1", null=True, blank=True)
-    k_2 = models.FloatField(verbose_name="K 2", null=True, blank=True)
-    k_3 = models.FloatField(verbose_name="K 3", null=True, blank=True)
-    k_4 = models.FloatField(verbose_name="K 4", null=True, blank=True)
-    k_5 = models.FloatField(verbose_name="K 5", null=True, blank=True)
-    d_0 = models.FloatField(verbose_name="D 0", null=True, blank=True)
-    d_1 = models.FloatField(verbose_name="D 1", null=True, blank=True)
-    d_2 = models.FloatField(verbose_name="D 2", null=True, blank=True)
-    d_3 = models.FloatField(verbose_name="D 3", null=True, blank=True)
-    d_4 = models.FloatField(verbose_name="D 4", null=True, blank=True)
-    d_5 = models.FloatField(verbose_name="D 5", null=True, blank=True)
-    vwap_0 = models.FloatField(verbose_name="VWAP 0", null=True, blank=True)
-    vwap_1 = models.FloatField(verbose_name="VWAP 1", null=True, blank=True)
-    vwap_2 = models.FloatField(verbose_name="VWAP 2", null=True, blank=True)
-    vwap_3 = models.FloatField(verbose_name="VWAP 3", null=True, blank=True)
-    vwap_4 = models.FloatField(verbose_name="VWAP 4", null=True, blank=True)
-    vwap_5 = models.FloatField(verbose_name="VWAP 5", null=True, blank=True)
-
-    objects = models.Manager()
-
-    class Meta:
-        ordering = ["symbol"]
-        constraints = [
-            models.UniqueConstraint(
-                fields=["symbol"], name="%(app_label)s_%(class)s_unique_stock"
-            )
-        ]
-
-    def __str__(self):
-        """String representation of trend"""
-        return self.symbol
-
-    def generate_result(self, kite):
-        to_date = date.today()
-        yesterday = to_date + timedelta(days=1)
-        from_date = yesterday - relativedelta(months=2)
-        try:
-            historical_data = kite.historical_data(
-                self.instrument, from_date, to_date, "5minute"
-            )
-            df = pd.DataFrame(historical_data)
-            df_ha = heikin_ashi(df)
-            df_stochastic = heikin_ashi_stochastic(df_ha)
-            df_vwap = heikin_ashi_vwap(df_ha)
-
-            last_10_close = df_stochastic["HA_Close"].tail(10).iloc[::-1]
-            close_dict = {
-                f"close_{i}": round(value, 2) for i, value in enumerate(last_10_close)
-            }
 
             last_10_stoch_k = df_stochastic["HA_K_Smooth"].tail(10).iloc[::-1]
             stoch_k_dict = {
@@ -177,7 +142,7 @@ class FiveMinuteCandles(CandleSticks):
                 f"vwap_{i}": round(value, 2) for i, value in enumerate(last_10_vwap)
             }
 
-            all_data = close_dict | stoch_k_dict | stoch_d_dict | vwap_dict
+            all_data = close_dict | sup_dict | stoch_k_dict | stoch_d_dict | vwap_dict
             for attr, value in all_data.items():
                 setattr(self, attr, value)
             self.is_fetched = True
@@ -187,3 +152,60 @@ class FiveMinuteCandles(CandleSticks):
             self.is_fetched = True
             self.save()
         return None
+
+
+class HrCandles(CandleSticks):
+    class Meta:
+        ordering = ["symbol"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["symbol"], name="%(app_label)s_%(class)s_unique_stock"
+            )
+        ]
+
+    def get_date(self):
+        to_date = date.today()
+        yesterday = to_date - timedelta(days=1)
+        from_date = yesterday.replace(year=yesterday.year - 1)
+        return from_date.to_date
+
+    def get_duration(self):
+        return "60minute"
+
+
+class M30Candles(CandleSticks):
+    class Meta:
+        ordering = ["symbol"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["symbol"], name="%(app_label)s_%(class)s_unique_stock"
+            )
+        ]
+
+    def get_date(self):
+        to_date = date.today()
+        yesterday = to_date - timedelta(days=1)
+        from_date = yesterday.replace(year=yesterday.year - 1)
+        return from_date.to_date
+
+    def get_duration(self):
+        return "30minute"
+
+
+class M5Candles(CandleSticks):
+    class Meta:
+        ordering = ["symbol"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["symbol"], name="%(app_label)s_%(class)s_unique_stock"
+            )
+        ]
+
+    def get_date(self):
+        to_date = date.today()
+        yesterday = to_date - timedelta(days=1)
+        from_date = yesterday.replace(year=yesterday.year - 1)
+        return from_date.to_date
+
+    def get_duration(self):
+        return "5minute"

@@ -7,11 +7,11 @@ from django.db.models import (
     When,
 )
 
-from orange.models import FiveMinuteCandles, HourlyCandles
+from orange.models import HrCandles, M5Candles
 
 
 def supertrend_hourly_queryset():
-    return HourlyCandles.objects.filter(
+    return HrCandles.objects.filter(
         is_fetched=True,
     ).annotate(
         cross_0=Case(
@@ -50,7 +50,7 @@ def supertrend_hourly_queryset():
 
 
 def stoch_five_min_queryset():
-    return FiveMinuteCandles.objects.filter(
+    return M5Candles.objects.filter(
         is_fetched=True,
     ).annotate(
         cross_above_50=Case(

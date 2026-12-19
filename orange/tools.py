@@ -4,7 +4,7 @@ import pandas as pd
 from django.conf import settings
 from kiteconnect import KiteConnect
 
-from orange.models import ConfigData, FiveMinuteCandles, HourlyCandles
+from orange.models import ConfigData, HrCandles, M5Candles
 
 
 def get_kite_client():

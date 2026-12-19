@@ -6,11 +6,11 @@ from django.shortcuts import redirect, render
 from kiteconnect import KiteConnect
 
 from orange.forms import UploadFileForm
-from orange.models import ConfigData, FiveMinuteCandles, HourlyCandles
+from orange.models import ConfigData, HrCandles, M5Candles
 from orange.stock_fetch import stoch_five_min_queryset, supertrend_hourly_queryset
 from orange.tools import get_kite_client, upload_stock_list_file
 
-MODEL_NAME: dict = {"hourly": HourlyCandles, "five_min": FiveMinuteCandles}
+MODEL_NAME: dict = {"hourly": HrCandles, "five_min": M5Candles}
 
 
 @login_required
@@ -124,8 +124,8 @@ def supertrend_page(request):
     cross_0_qs = qs.filter(cross_0=True)
     cross_2_qs = qs.filter(cross_2=True)
     cross_9_qs = qs.filter(cross_9=True)
-    to_calculate = HourlyCandles.objects.filter(is_fetched=False).count()
-    total_stock = HourlyCandles.objects.all().count()
+    to_calculate = HrCandles.objects.filter(is_fetched=False).count()
+    total_stock = HrCandles.objects.all().count()
 
     context = {
         "title": "Supertrend",
@@ -148,8 +148,8 @@ def stochastic_page(request):
     qs = stoch_five_min_queryset()
     cross_above_50_qs = qs.filter(cross_above_50=True)
     cross_below_50_qs = qs.filter(cross_below_50=True)
-    to_calculate = FiveMinuteCandles.objects.filter(is_fetched=False).count()
-    total_stock = FiveMinuteCandles.objects.all().count()
+    to_calculate = M5Candles.objects.filter(is_fetched=False).count()
+    total_stock = M5Candles.objects.all().count()
 
     context = {
         "title": "Stochastic",
