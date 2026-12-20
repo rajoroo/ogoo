@@ -9,7 +9,6 @@ from orange.stock_utils import (
     heikin_ashi_stochastic,
     heikin_ashi_stochasticrsi,
     heikin_ashi_supertrend,
-    heikin_ashi_vwap,
 )
 
 

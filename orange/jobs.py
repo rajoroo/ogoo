@@ -3,24 +3,20 @@ from html import escape
 
 from django.utils import timezone
 
-from orange.models import ConfigData, HrCandles
+from orange.models import ConfigData, M30Candles
 from orange.stock_fetch import supertrend_queryset
 from orange.telegram_util import send_telegram_message
 from orange.tools import get_kite_client
 
 
 def fetch_stock_data():
-    print("start time:", datetime.now())
+    print("Fetch start time:", datetime.now())
     now = datetime.now()
 
     if now.weekday() < 5 and time(9, 0) <= now.time() <= time(16, 0):
-        recs = HrCandles.objects.filter(is_fetched=False)
+        recs = M30Candles.objects.filter(is_fetched=False)
 
-        if now.minute < 20:
-            print("Reset supertrend time:", datetime.now())
-            HrCandles.objects.all().update(is_fetched=False)
-
-        if now.minute >= 20 and recs.exists():
+        if recs.exists():
             config_obj, _ = ConfigData.objects.get_or_create(name="access_token")
             if config_obj.value:
                 kite = get_kite_client()
@@ -30,22 +26,32 @@ def fetch_stock_data():
                     rec.generate_result(kite)
 
                 # Check remaining records
-                if not HrCandles.objects.filter(is_fetched=False).exists():
-                    qs = supertrend_queryset(HrCandles)
+                if not M30Candles.objects.filter(is_fetched=False).exists():
+                    qs = supertrend_queryset(M30Candles)
                     cross_0_qs = qs.filter(cross_0=True).values_list(
                         "symbol", flat=True
                     )
-                    message = "<b>Supertrend Cross 0</b>\n\n"
+                    message = "<b>30 Minute Supertrend Cross 0</b>\n\n"
                     message += "\n".join(f"• {escape(symbol)}" for symbol in cross_0_qs)
                     cross_2_qs = qs.filter(cross_2=True).values_list(
                         "symbol", flat=True
                     )
-                    message += "\n\n<b>Supertrend Cross 3</b>\n\n"
+                    message += "\n\n<b>30 Minute Supertrend Cross 3</b>\n\n"
                     message += "\n".join(f"• {escape(symbol)}" for symbol in cross_2_qs)
                     cross_9_qs = qs.filter(cross_9=True).values_list(
                         "symbol", flat=True
                     )
-                    message += "\n\n<b>Supertrend Cross 9</b>\n\n"
+                    message += "\n\n<b>30 Minute Supertrend Cross 9</b>\n\n"
                     message += "\n".join(f"• {escape(symbol)}" for symbol in cross_9_qs)
                     send_telegram_message(message=message)
                     print("Report send")
+
+
+def reset_stock_data():
+    print("Reset start time:", datetime.now())
+    now = datetime.now()
+    if now.weekday() < 5 and time(9, 0) <= now.time() <= time(16, 0):
+        recs = M30Candles.objects.filter(is_fetched=True)
+        recs.update(is_fetched=False)
+        send_telegram_message(message="Reset data")
+        print("Report send")
