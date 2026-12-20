@@ -11,12 +11,12 @@
         <div class="col-12 col-sm-12">
             <div class="card nifty-table">
                 <div class="card-header border-bottom">
-                    <h3 class="card-title mb-0">Authentication</h3>
+                    <h5 class="card-title mb-0">Authentication</h3>
                 </div>
                 <div class="card-body">
                     <div class="btn-list">
-                        <a href="{{login_url}}" class="btn btn-primary">Auth URL</a>
-                        <button type="button" class="btn btn-primary modal_act" trigger-url="{% url 'upload-view' %}" data-toggle="modal" data-target="#modal_popup_area">Upload Stocks</button>
+                        <a href="{{login_url}}" class="btn btn-primary btn-invert-hover">Auth URL</a>
+                        <button type="button" class="btn btn-primary btn-invert-hover modal_act" trigger-url="{% url 'upload-view' %}" data-bs-toggle="modal" data-bs-target="#modal_popup_area">Upload Stocks</button>
                     </div>
                 </div>
             </div>
@@ -27,12 +27,12 @@
         <div class="col-12 col-sm-12">
             <div class="card nifty-table">
                 <div class="card-header border-bottom">
-                    <h3 class="card-title mb-0">Supertrend</h3>
+                    <h5 class="card-title mb-0">Supertrend</h3>
                 </div>
                 <div class="card-body">
                     <div class="btn-list">
-                        <a href="{% url 'fetch-view' 'hourly' %}" class="btn btn-primary">Fetch Supertrend Data</a>
-                        <a href="{% url 'fetch-all-view' 'hourly' %}" class="btn btn-primary">Fetch All Supertrend Data</a>
+                        <a href="{% url 'fetch-view' 'hourly' %}" class="btn btn-primary btn-invert-hover">Fetch Supertrend Data</a>
+                        <a href="{% url 'fetch-all-view' 'hourly' %}" class="btn btn-primary btn-invert-hover">Fetch All Supertrend Data</a>
                     </div>
                 </div>
             </div>
@@ -43,12 +43,12 @@
         <div class="col-12 col-sm-12">
             <div class="card nifty-table">
                 <div class="card-header border-bottom">
-                    <h3 class="card-title mb-0">5 Minute</h3>
+                    <h5 class="card-title mb-0">5 Minute</h3>
                 </div>
                 <div class="card-body">
                     <div class="btn-list">
-                        <a href="{% url 'fetch-view' 'five_min' %}" class="btn btn-primary">Fetch 5 Min Data</a>
-                        <a href="{% url 'fetch-all-view' 'five_min' %}" class="btn btn-primary">Fetch All 5 Min Data</a>
+                        <a href="{% url 'fetch-view' 'five_min' %}" class="btn btn-primary btn-invert-hover">Fetch 5 Min Data</a>
+                        <a href="{% url 'fetch-all-view' 'five_min' %}" class="btn btn-primary btn-invert-hover">Fetch All 5 Min Data</a>
                     </div>
                 </div>
             </div>

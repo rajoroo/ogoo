@@ -1,199 +1,263 @@
 {% load menu %}
 {% load static %}
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.0/css/all.min.css">
-    <link href="{% static 'css/common.css' %}" rel="stylesheet" crossorigin="anonymous">
-    <link href="{% static 'css/style.css' %}" rel="stylesheet" crossorigin="anonymous">
-    <link href="{% static 'css/theme.css' %}" rel="stylesheet" crossorigin="anonymous">
-  <title>OGOO</title>
-  <style>
-    :root {
-      --bg: #f7f8f9;
-      --surface: #ffffff;
-      --text: #0d0d0d;
-      --muted: #76b852;
-      --accent: #76b852;
-      --border: #e6e0d8;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: Poppins, sans-serif;
-    }
+    <title>Green Admin Dashboard</title>
 
-    button,
-    input,
-    select,
-    textarea {
-      font-family: inherit;
-      font-size: inherit;
-    }
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
 
-    body {
-      display: flex;
-      min-height: 100vh;
-      background-color: #f7f8f9;
-    }
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet">
 
-    /* Side Menu Styling */
-    .sidebar {
-      width: 250px;
-      background-color: #76b852;
-      color: #ffffff;
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 100%;
-      padding-top: 20px;
-      transition: transform 0.3s ease;
-      z-index: 1000;
-    }
+    <style>
+        body {
+            background: #f4f6f9;
+            font-size: 14px;
+            font-family: Poppins, sans-serif;
+        }
 
-    .sidebar h2 {
-      text-align: center;
-      margin-bottom: 24px;
-      font-size: 1.4rem;
-      letter-spacing: 1px;
-    }
+        /* GREEN SIDEBAR */
+        .sidebar {
+            width: 260px !important;
+            background: #73b843;
+            color: white;
+            border: none;
+        }
 
-    .sidebar ul {
-      list-style: none;
-    }
+        .sidebar .offcanvas-header {
+            display: flex !important;
+            visibility: visible !important;
+            min-height: 65px;
+            background-color: #73b843 !important;
+            color: white !important;
+            padding: 20px;
+            border-bottom: 1px solid #2da36c;
+        }
 
-    .sidebar ul li a {
-      display: block;
-      padding: 14px 24px;
-      color: #ffffff;
-      text-decoration: none;
-      transition: background 0.2s, color 0.2s;
-    }
+        .sidebar a {
+            color: #e9f5ee;
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            transition: .2s;
+        }
 
-    .sidebar ul li a:hover,
-    .sidebar ul li a.active {
-      background-color: rgba(236, 238, 239, 0.3);
-      color: #ffffff;
-      border-left: 4px solid #ffffff;
-    }
+        .sidebar a:hover,
+        .sidebar a.active {
+            background-color: rgba(236, 238, 239, 0.5);
+            color: #ffffff;
+            border-left: 4px solid #ffffff;
+        }
 
-    /* Main Content Area */
-    .main-content {
-      margin-left: 250px;
-      padding: 30px;
-      width: 100%;
-      transition: margin-left 0.3s ease;
-    }
+        /* NESTED MENUS */
+        .sidebar .submenu {
+            background: #4fa911;
+        }
 
-    .menu-btn {
-      display: none;
-      background-color: #1e293b;
-      color: #ffffff;
-      border: none;
-      padding: 10px 15px;
-      font-size: 1rem;
-      cursor: pointer;
-      border-radius: 5px;
-      margin-bottom: 20px;
-    }
+        .sidebar .submenu a {
+            padding-left: 45px;
+            font-size: 13px;
+        }
 
-    .card {
-      background: #ffffff;
-      padding: 0;
-      border-radius: 8px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-      margin-top: 16px;
-    }
+        .sidebar .submenu .submenu a {
+            padding-left: 65px;
+        }
 
-    .btn {
-      display: inline-block;
-      padding: 10px 20px;
-      background-color: var(--accent);
-      color: white;
-      border: 2px solid var(--accent);
-      border-radius: 5px;
-      text-decoration: none;
-      cursor: pointer;
-      font-size: 16px;
-      transition: 0.5s;
-    }
+        /* ARROW */
+        .menu-arrow {
+            margin-left: auto;
+            transition: transform .2s;
+        }
 
-    /* Hover effect */
-    .btn:hover {
-      background-color: transparent;
-      color: var(--accent);
-      text-decoration: none;
-    }
+        .sidebar a[aria-expanded="true"] .menu-arrow {
+            transform: rotate(90deg);
+        }
 
-    button {
-      padding: 8.3px !important;
-    }
+        /* DESKTOP */
+        @media (min-width: 768px) {
+            .sidebar {
+                position: fixed;
+                top: 0;
+                bottom: 0;
+                left: 0;
+                visibility: visible !important;
+                transform: none !important;
+                overflow-y: auto;
+            }
 
+            .main-content {
+                margin-left: 260px;
+            }
+            .offcanvas-md {
+                background-color: #73b843 !important;
+            }
+        }
 
-    /* Responsive Behavior for Mobile/Tablets */
-    @media (max-width: 768px) {
-      .sidebar {
-        transform: translateX(-100%);
-      }
+        /* MOBILE */
+        @media (max-width: 767.98px) {
+            .sidebar {
+                --bs-offcanvas-width: 260px;
+            }
 
-      .sidebar.open {
-        transform: translateX(0);
-      }
+            .main-content {
+                margin-left: 0;
+            }
+        }
 
-      .main-content {
-        margin-left: 0;
-      }
+        /* DASHBOARD */
+        .dashboard-card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,.05);
+        }
 
-      .menu-btn {
-        display: inline-block;
-      }
-    }
-  </style>
+        .navbar {
+            background: #fff;
+        }
+
+        .table td, .table th {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+
+        .table thead th {
+            background: #73b843;
+            color: white;
+            border-color: #4fa911;
+            padding: 12px;
+        }
+
+        .table tbody tr:nth-child(even) td {
+            background-color: #f2f2f2;
+        }
+
+        .table tbody tr:hover td {
+            background: #e8f5ee;
+        }
+
+        h5::after {
+            content: "";
+            background-color: #73b843;
+            position: absolute;
+            left: 0px;
+            top: 18px;
+            width: 4px;
+            height: 20px;
+        }
+
+        .card {
+          margin-top: 16px;
+        }
+
+        .card-header {
+          padding: 18px;
+        }
+
+        .btn-invert-hover:hover {
+            --bs-btn-hover-bg: transparent;
+            --bs-btn-hover-color: var(--bs-btn-bg);
+            --bs-btn-hover-border-color: var(--bs-btn-bg);
+        }
+
+        .btn-primary {
+            --bs-btn-color: #ffffff;
+            --bs-btn-bg: #73b843;
+            --bs-btn-border-color: #73b843;
+
+            /* Hover state */
+            --bs-btn-hover-color: #ffffff;
+            --bs-btn-hover-bg: #73b843;
+            --bs-btn-hover-border-color: #73b843;
+
+            /* Active / clicked state */
+            --bs-btn-active-color: #ffffff;
+            --bs-btn-active-bg: #73b843;
+            --bs-btn-active-border-color: #73b843;
+
+            /* Focus ring (RGB values) */
+            --bs-btn-focus-shadow-rgb: 111, 66, 193;
+
+            /* Disabled state */
+            --bs-btn-disabled-color: #ffffff;
+            --bs-btn-disabled-bg: #73b843;
+            --bs-btn-disabled-border-color: #73b843;
+        }
+    </style>
 </head>
+
 <body>
 
-  <!-- Side Menu -->
-  <nav class="sidebar" id="sidebar">
-    <h2><i class="fas fa-running" aria-hidden="true"></i>OGOO</h2>
-    <ul>
-      {% show_menu_navbar page=active_page path=active_path %}
-    </ul>
-  </nav>
+{% show_menu_navbar page=active_page path=active_path %}
 
-  <!-- Main Page Content -->
-  <main class="main-content">
-    <button class="menu-btn" onclick="toggleSidebar()">☰ Menu</button>
-    {% block content %}
-    {% endblock content %}
-  </main>
+<!-- MAIN CONTENT -->
+<div class="main-content">
 
-  <script>
-    function toggleSidebar() {
-      document.getElementById('sidebar').classList.toggle('open');
-    }
+    <!-- NAVBAR -->
+    <nav class="navbar shadow-sm px-3 py-3">
 
-    // Highlight active link on click
-    const links = document.querySelectorAll('.sidebar ul li a');
-    links.forEach(link => {
-      link.addEventListener('click', function () {
-        links.forEach(l => l.classList.remove('active'));
-        this.classList.add('active');
-        // Auto-close sidebar on mobile after clicking a link
-        if (window.innerWidth <= 768) {
-          document.getElementById('sidebar').classList.remove('open');
-        }
-      });
-    });
-  </script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.5.2/js/bootstrap.min.js"></script>
-  {% block js_scripts %}
-  {% endblock js_scripts %}
+        <div class="container-fluid">
 
+            <!-- MOBILE MENU BUTTON -->
+            <button class="btn btn-success d-md-none"
+                    type="button"
+                    data-bs-toggle="offcanvas"
+                    data-bs-target="#sidebar"
+                    aria-controls="sidebar">
+
+                <i class="bi bi-list fs-5"></i>
+            </button>
+
+            <h4 class="mb-0 ms-2">Dashboard</h5>
+
+            <!-- PROFILE -->
+            <div class="dropdown ms-auto">
+
+                <button class="btn btn-light dropdown-toggle"
+                        data-bs-toggle="dropdown">
+
+                    <i class="bi bi-person-circle"></i>
+                    Admin
+
+                </button>
+
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li><a class="dropdown-item" href="#">Profile</a></li>
+                    <li><a class="dropdown-item" href="#">Settings</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="#">Logout</a></li>
+                </ul>
+
+            </div>
+
+        </div>
+    </nav>
+
+
+    <!-- PAGE CONTENT -->
+    <main class="container-fluid p-4">
+      {% block content %}
+      {% endblock content %}
+    </main>
+
+</div>
+
+
+<!-- BOOTSTRAP JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{% static 'js/menu_action.js' %}"></script>
+{% block js_scripts %}
+{% endblock js_scripts %}
 </body>
 </html>

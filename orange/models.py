@@ -102,7 +102,7 @@ class CandleSticks(models.Model):
         to_date = date.today()
         yesterday = to_date - timedelta(days=1)
         from_date = yesterday.replace(year=yesterday.year - 1)
-        return from_date.to_date
+        return from_date, to_date
 
     def get_duration(self):
         return "60minute"
@@ -116,6 +116,8 @@ class CandleSticks(models.Model):
             df = pd.DataFrame(historical_data)
             df_ha = heikin_ashi(df)
             df_suptrend = heikin_ashi_supertrend(df_ha)
+            df_stochastic = heikin_ashi_stochastic(df_ha)
+            df_vwap = heikin_ashi_vwap(df_ha)
 
             last_10_close = df_suptrend["HA_Close"].tail(10).iloc[::-1]
             close_dict = {
@@ -167,7 +169,7 @@ class HrCandles(CandleSticks):
         to_date = date.today()
         yesterday = to_date - timedelta(days=1)
         from_date = yesterday.replace(year=yesterday.year - 1)
-        return from_date.to_date
+        return from_date, to_date
 
     def get_duration(self):
         return "60minute"

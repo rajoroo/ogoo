@@ -1,8 +1,48 @@
-{% for rec in menu %}
-<li>
-    <a href="{% url rec.name %}" class="{{ rec.status }}">
-        <i class="{{rec.icon}}" aria-hidden="true"></i>
-        {{ rec.display_name }}
-    </a>
-</li>
-{% endfor %}
+<!-- SINGLE SIDEBAR FOR DESKTOP AND MOBILE -->
+<div class="offcanvas-md offcanvas-start sidebar"
+     tabindex="-1"
+     id="sidebar">
+
+    <div class="offcanvas-header">
+        <h5 class="text-white mb-0">
+            <i class="bi bi-speedometer2"></i>
+            OGOO
+        </h5>
+
+        <button type="button"
+                class="btn-close btn-close-white d-md-none"
+                data-bs-dismiss="offcanvas"
+                data-bs-target="#sidebar">
+        </button>
+    </div>
+
+    <div class="offcanvas-body p-0 d-block">
+
+       {% for menu in menu_dict %}
+            {% if menu.display_type == "single" %}
+                <a class="nav-link sidebar-link" href="{{ menu.url }}">
+                    <i class="bi {{ menu.icon }}"></i>
+                    {{ menu.display_name }}
+                </a>
+            {% elif menu.display_type == "dropdown" %}
+                <a class="nav-link sidebar-link" href="#{{ menu.name }}Menu" data-bs-toggle="collapse" aria-expanded="false">
+                    <i class="bi {{ menu.icon }}"></i>
+                    {{ menu.display_name }}
+                    <i class="bi bi-chevron-right menu-arrow"></i>
+                </a>
+                <div class="collapse submenu" id="{{ menu.name }}Menu">
+                    {% for submenu in menu.submenu %}
+                        <a class="nav-link sidebar-link" href="{{ submenu.url }}">
+                            {{ submenu.display_name }}
+                        </a>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endfor %}
+        <hr class="border-light">
+        <a href="/logout/">
+            <i class="bi bi-box-arrow-right"></i>
+            Logout
+        </a>
+    </div>
+</div>

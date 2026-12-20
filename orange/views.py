@@ -6,11 +6,11 @@ from django.shortcuts import redirect, render
 from kiteconnect import KiteConnect
 
 from orange.forms import UploadFileForm
-from orange.models import ConfigData, HrCandles, M5Candles
+from orange.models import ConfigData, HrCandles, M5Candles, M30Candles
 from orange.stock_fetch import stoch_five_min_queryset, supertrend_hourly_queryset
 from orange.tools import get_kite_client, upload_stock_list_file
 
-MODEL_NAME: dict = {"hourly": HrCandles, "five_min": M5Candles}
+MODEL_NAME: dict = {"hourly": HrCandles, "five_min": M5Candles, "m30": M30Candles}
 
 
 @login_required
