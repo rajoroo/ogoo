@@ -3,7 +3,7 @@ from django import forms
 MODEL_CHOICES = [
     ("hourly", "Hourly"),
     ("m30", "30 Minute"),
-    ("m5", "5 Minute"),
+    ("daily", "Daily"),
 ]
 
 

@@ -35,6 +35,11 @@ urlpatterns = [
         {"fetch_type": "all"},
         name="fetch-all-view",
     ),
-    path("supertrend/", views.supertrend_page, name="supertrend-view"),
-    path("stochastic/", views.stochastic_page, name="stochastic-view"),
+    path("supertrend/<str:model_name>/", views.supertrend_page, name="supertrend-view"),
+    path(
+        "stochasticrsi/<str:model_name>/",
+        views.stochasticrsi_page,
+        name="stochasticrsi-view",
+    ),
+    path("standard/<str:model_name>/", views.standard_page, name="standard-view"),
 ]

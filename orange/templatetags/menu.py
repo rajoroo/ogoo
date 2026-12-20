@@ -7,52 +7,48 @@ register = template.Library()
 def show_menu_navbar(page, path):
     menu_dict = [
         {
-            "name": "dashboard",
-            "icon": "bi-house",
-            "display_name": "Dashboard",
-            "display_type": "single",
-            "url": "/dashboard/",
-        },
-        {
             "name": "potential",
             "icon": "bi-airplane",
             "display_name": "Potential",
             "display_type": "dropdown",
             "submenu": [
                 {
-                    "name": "supertrend",
-                    "display_name": "Supertrend",
-                    "url": "/supertrend/",
+                    "name": "m30_supertrend",
+                    "display_name": "30 Minute Supertrend",
+                    "url": "/supertrend/m30/",
                 },
                 {
-                    "name": "stochastic",
-                    "display_name": "Stochastic",
-                    "url": "/stochastic/",
+                    "name": "hr_supertrend",
+                    "display_name": "Hourly Supertrend",
+                    "url": "/supertrend/hourly/",
+                },
+                {
+                    "name": "day_stochasticrsi",
+                    "display_name": "Daily StochasticRSI",
+                    "url": "/stochasticrsi/daily/",
                 },
             ],
         },
         {
-            "name": "products",
-            "icon": "bi-box-seam",
-            "display_name": "Products",
-            "display_type": "dropdown",
-            "submenu": [
-                {
-                    "name": "all_products",
-                    "display_name": "All Products",
-                    "url": "/products/",
-                },
-                {
-                    "name": "add_product",
-                    "display_name": "Add Product",
-                    "url": "/products/add/",
-                },
-                {
-                    "name": "brands",
-                    "display_name": "Brands",
-                    "url": "/brands/",
-                },
-            ],
+            "name": "m30",
+            "icon": "bi-clock-history",
+            "display_name": "30 Minute",
+            "display_type": "single",
+            "url": "/standard/m30/",
+        },
+        {
+            "name": "hourly",
+            "icon": "bi-clock",
+            "display_name": "Hourly",
+            "display_type": "single",
+            "url": "/standard/hourly/",
+        },
+        {
+            "name": "daily",
+            "icon": "bi-calendar-event",
+            "display_name": "Daily",
+            "display_type": "single",
+            "url": "/standard/daily/",
         },
         {
             "name": "settings",

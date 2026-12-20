@@ -7,11 +7,11 @@ from django.db.models import (
     When,
 )
 
-from orange.models import HrCandles, M5Candles
+from orange.models import HrCandles
 
 
-def supertrend_hourly_queryset():
-    return HrCandles.objects.filter(
+def supertrend_queryset(model_object):
+    return model_object.objects.filter(
         is_fetched=True,
     ).annotate(
         cross_0=Case(
@@ -46,40 +46,40 @@ def supertrend_hourly_queryset():
             default=Value(False),
             output_field=BooleanField(),
         ),
+        bullish=Case(
+            When(
+                Q(close_0__gt=F("sup_0")),
+                then=Value(True),
+            ),
+            default=Value(False),
+            output_field=BooleanField(),
+        ),
+        bearish=Case(
+            When(
+                Q(close_0__lt=F("sup_0")),
+                then=Value(True),
+            ),
+            default=Value(False),
+            output_field=BooleanField(),
+        ),
     )
 
 
-def stoch_five_min_queryset():
-    return M5Candles.objects.filter(
+def stochasticrsi_queryset(model_object):
+    return model_object.objects.filter(
         is_fetched=True,
     ).annotate(
-        cross_above_50=Case(
+        cross_0=Case(
             When(
-                Q(k_0__gte=50) & Q(k_1__lt=50),
+                Q(strsi_0__gte=80) & Q(strsi_1__lt=80),
                 then=Value(True),
             ),
             default=Value(False),
             output_field=BooleanField(),
         ),
-        cross_below_50=Case(
+        cross_1=Case(
             When(
-                Q(k_0__lte=50) & Q(k_1__gt=50),
-                then=Value(True),
-            ),
-            default=Value(False),
-            output_field=BooleanField(),
-        ),
-        vwap_above=Case(
-            When(
-                Q(close_0__gt=F("vwap_0")),
-                then=Value(True),
-            ),
-            default=Value(False),
-            output_field=BooleanField(),
-        ),
-        vwap_below=Case(
-            When(
-                Q(close_0__lt=F("vwap_0")),
+                Q(strsi_1__gte=80) & Q(strsi_2__lt=80),
                 then=Value(True),
             ),
             default=Value(False),

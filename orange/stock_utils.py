@@ -128,6 +128,39 @@ def heikin_ashi_stochastic(df, k_period=14, d_period=3):
     return df
 
 
+def heikin_ashi_stochasticrsi(df, column="HA_Close", period=14, smooth_k=3, smooth_d=3):
+    # Calculate RSI
+    delta = df[column].diff()
+
+    gain = delta.clip(lower=0)
+    loss = -delta.clip(upper=0)
+
+    avg_gain = gain.ewm(alpha=1 / period, min_periods=period, adjust=False).mean()
+
+    avg_loss = loss.ewm(alpha=1 / period, min_periods=period, adjust=False).mean()
+
+    rs = avg_gain / avg_loss
+
+    df["RSI"] = 100 - (100 / (1 + rs))
+
+    # Handle zero loss
+    df.loc[(avg_loss == 0) & (avg_gain > 0), "RSI"] = 100
+
+    # Calculate Stochastic RSI
+    rsi_min = df["RSI"].rolling(period).min()
+    rsi_max = df["RSI"].rolling(period).max()
+
+    denominator = rsi_max - rsi_min
+
+    df["StochRSI"] = ((df["RSI"] - rsi_min) / denominator.replace(0, np.nan)) * 100
+
+    # Calculate %K and %D
+    df["StochRSI_K"] = df["StochRSI"].rolling(smooth_k).mean()
+    df["StochRSI_D"] = df["StochRSI_K"].rolling(smooth_d).mean()
+
+    return df
+
+
 def heikin_ashi_vwap(df):
     df = df.copy()
 

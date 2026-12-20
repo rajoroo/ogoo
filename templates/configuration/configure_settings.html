@@ -27,12 +27,13 @@
         <div class="col-12 col-sm-12">
             <div class="card nifty-table">
                 <div class="card-header border-bottom">
-                    <h5 class="card-title mb-0">Supertrend</h3>
+                    <h5 class="card-title mb-0">30 Minute</h5>
+                    <span>Total - {{ m30_total_stock }} | Remaining to calculate - {{ m30_to_calculate }} | Stock Count - {{ m30_count }}</span>
                 </div>
                 <div class="card-body">
                     <div class="btn-list">
-                        <a href="{% url 'fetch-view' 'hourly' %}" class="btn btn-primary btn-invert-hover">Fetch Supertrend Data</a>
-                        <a href="{% url 'fetch-all-view' 'hourly' %}" class="btn btn-primary btn-invert-hover">Fetch All Supertrend Data</a>
+                        <a href="{% url 'fetch-view' 'm30' %}" class="btn btn-primary btn-invert-hover">Fetch 30 Minute Supertrend Data</a>
+                        <a href="{% url 'fetch-all-view' 'm30' %}" class="btn btn-primary btn-invert-hover">Fetch All 30 Minute Supertrend Data</a>
                     </div>
                 </div>
             </div>
@@ -43,12 +44,30 @@
         <div class="col-12 col-sm-12">
             <div class="card nifty-table">
                 <div class="card-header border-bottom">
-                    <h5 class="card-title mb-0">5 Minute</h3>
+                    <h5 class="card-title mb-0">Hourly</h5>
+                    <span>Total - {{ hr_total_stock }} | Remaining to calculate - {{ hr_to_calculate }} | Stock Count - {{ hr_count }}</span>
                 </div>
                 <div class="card-body">
                     <div class="btn-list">
-                        <a href="{% url 'fetch-view' 'five_min' %}" class="btn btn-primary btn-invert-hover">Fetch 5 Min Data</a>
-                        <a href="{% url 'fetch-all-view' 'five_min' %}" class="btn btn-primary btn-invert-hover">Fetch All 5 Min Data</a>
+                        <a href="{% url 'fetch-view' 'hourly' %}" class="btn btn-primary btn-invert-hover">Fetch Hourly Data</a>
+                        <a href="{% url 'fetch-all-view' 'hourly' %}" class="btn btn-primary btn-invert-hover">Fetch Hourly All Data</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12 col-sm-12">
+            <div class="card nifty-table">
+                <div class="card-header border-bottom">
+                    <h5 class="card-title mb-0">Daily</h5>
+                    <span>Total - {{ day_total_stock }} | Remaining to calculate - {{ day_to_calculate }} | Stock Count - {{ day_count }}</span>
+                </div>
+                <div class="card-body">
+                    <div class="btn-list">
+                        <a href="{% url 'fetch-view' 'daily' %}" class="btn btn-primary btn-invert-hover">Fetch Daily Data</a>
+                        <a href="{% url 'fetch-all-view' 'daily' %}" class="btn btn-primary btn-invert-hover">Fetch Daily All Data</a>
                     </div>
                 </div>
             </div>

@@ -6,11 +6,12 @@ from django.shortcuts import redirect, render
 from kiteconnect import KiteConnect
 
 from orange.forms import UploadFileForm
-from orange.models import ConfigData, HrCandles, M5Candles, M30Candles
-from orange.stock_fetch import stoch_five_min_queryset, supertrend_hourly_queryset
+from orange.models import ConfigData, DayCandles, HrCandles, M30Candles
+from orange.stock_fetch import stochasticrsi_queryset, supertrend_queryset
 from orange.tools import get_kite_client, upload_stock_list_file
 
-MODEL_NAME: dict = {"hourly": HrCandles, "five_min": M5Candles, "m30": M30Candles}
+MODEL_NAME: dict = {"m30": M30Candles, "hourly": HrCandles, "daily": DayCandles}
+MODEL_DISPLAY_NAME: dict = {"m30": "30 Minute", "hourly": "Hourly", "daily": "Daily"}
 
 
 @login_required
@@ -50,10 +51,33 @@ def configuration_page(request):
     """Config page view"""
     kite = KiteConnect(api_key=settings.ORANGE_API_KEY)
     configs = ConfigData.objects.all()
+    # 30 Minute
+    m30_qs = M30Candles.objects.filter(is_fetched=True).count()
+    m30_to_calculate = M30Candles.objects.filter(is_fetched=False).count()
+    m30_total_stock = M30Candles.objects.all().count()
+
+    # Hourly
+    hr_qs = HrCandles.objects.filter(is_fetched=True).count()
+    hr_to_calculate = HrCandles.objects.filter(is_fetched=False).count()
+    hr_total_stock = HrCandles.objects.all().count()
+
+    # Daily
+    day_qs = DayCandles.objects.filter(is_fetched=True).count()
+    day_to_calculate = DayCandles.objects.filter(is_fetched=False).count()
+    day_total_stock = DayCandles.objects.all().count()
     context = {
         "active_page": "config-view",
         "active_path": None,
         "configs": configs,
+        "m30_count": m30_qs,
+        "m30_to_calculate": m30_to_calculate,
+        "m30_total_stock": m30_total_stock,
+        "hr_count": hr_qs,
+        "hr_to_calculate": hr_to_calculate,
+        "hr_total_stock": hr_total_stock,
+        "day_count": day_qs,
+        "day_to_calculate": day_to_calculate,
+        "day_total_stock": day_total_stock,
         "login_url": kite.login_url(),
     }
     return render(request, "configuration/configure_settings.html", context=context)
@@ -95,47 +119,83 @@ def fetch_data(request, model_name, fetch_type=None):
 
 
 @login_required
-def supertrend_page(request):
-    """Supertrend Hourly View"""
-    qs = supertrend_hourly_queryset()
+def supertrend_page(request, model_name):
+    """Supertrend View"""
+    model_object = MODEL_NAME.get(model_name, False)
+    if not model_object:
+        raise Exception("Model name not found")
+
+    model_display_name = MODEL_DISPLAY_NAME.get(model_name, False)
+    qs = supertrend_queryset(model_object)
     cross_0_qs = qs.filter(cross_0=True)
     cross_2_qs = qs.filter(cross_2=True)
     cross_9_qs = qs.filter(cross_9=True)
-    to_calculate = HrCandles.objects.filter(is_fetched=False).count()
-    total_stock = HrCandles.objects.all().count()
+    bullish_qs = qs.filter(bullish=True)
+    bearish_qs = qs.filter(bearish=True)
+    to_calculate = model_object.objects.filter(is_fetched=False).count()
+    total_stock = model_object.objects.all().count()
 
     context = {
-        "title": "Supertrend",
-        "active_page": "supertrend-view",
+        "title_prefix": model_display_name,
         "cross_0_list": cross_0_qs,
         "cross_0_count": cross_0_qs.count(),
         "cross_2_list": cross_2_qs,
         "cross_2_count": cross_2_qs.count(),
         "cross_9_list": cross_9_qs,
         "cross_9_count": cross_9_qs.count(),
+        "bullish_list": bullish_qs,
+        "bullish_count": bullish_qs.count(),
+        "bearish_list": bearish_qs,
+        "bearish_count": bearish_qs.count(),
         "to_calculate": to_calculate,
         "total_stock": total_stock,
     }
-    return render(request, "stock/supertrend_hourly_page.html", context)
+    return render(request, "stock/supertrend/page.html", context)
 
 
 @login_required
-def stochastic_page(request):
-    """Supertrend Hourly View"""
-    qs = stoch_five_min_queryset()
-    cross_above_50_qs = qs.filter(cross_above_50=True)
-    cross_below_50_qs = qs.filter(cross_below_50=True)
-    to_calculate = M5Candles.objects.filter(is_fetched=False).count()
-    total_stock = M5Candles.objects.all().count()
+def stochasticrsi_page(request, model_name):
+    """Stochastic RSI View"""
+    model_object = MODEL_NAME.get(model_name, False)
+    if not model_object:
+        raise Exception("Model name not found")
+
+    model_display_name = MODEL_DISPLAY_NAME.get(model_name, False)
+    qs = stochasticrsi_queryset(model_object)
+    cross_0_qs = qs.filter(cross_0=True)
+    cross_1_qs = qs.filter(cross_1=True)
+    to_calculate = model_object.objects.filter(is_fetched=False).count()
+    total_stock = model_object.objects.all().count()
 
     context = {
-        "title": "Stochastic",
-        "active_page": "stochastic-view",
-        "cross_above_50_list": cross_above_50_qs,
-        "cross_above_50_count": cross_above_50_qs.count(),
-        "cross_below_50_list": cross_below_50_qs,
-        "cross_below_50_count": cross_below_50_qs.count(),
+        "title_prefix": model_display_name,
+        "cross_0_list": cross_0_qs,
+        "cross_0_count": cross_0_qs.count(),
+        "cross_1_list": cross_1_qs,
+        "cross_1_count": cross_1_qs.count(),
         "to_calculate": to_calculate,
         "total_stock": total_stock,
     }
-    return render(request, "stock/stochastic_5min_page.html", context)
+    return render(request, "stock/stochasticrsi/page.html", context)
+
+
+@login_required
+def standard_page(request, model_name):
+    """Standard View"""
+    model_object = MODEL_NAME.get(model_name, False)
+    if not model_object:
+        raise Exception("Model name not found")
+
+    model_display_name = MODEL_DISPLAY_NAME.get(model_name, False)
+    qs = model_object.objects.filter(is_fetched=True)
+    to_calculate = model_object.objects.filter(is_fetched=False).count()
+    total_stock = model_object.objects.all().count()
+
+    context = {
+        "title_prefix": model_display_name,
+        "qs_list": qs,
+        "qs_count": qs.count(),
+        "to_calculate": to_calculate,
+        "total_stock": total_stock,
+    }
+    return render(request, "stock/standard_page.html", context)

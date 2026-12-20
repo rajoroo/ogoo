@@ -3,14 +3,14 @@
     <div class="col-12 col-sm-12">
         <div class="card nifty-table">
             <div class="card-header border-bottom">
-                <h5 class="card-title mb-0">Supertrend Cross 0</h3>
+                <h5 class="card-title mb-0">Hourly Supertrend Bearish</h3>
             </div>
             <div class="card-body">
                 <div class="table-responsive">
                     <div class="pt-3 text-end">
-                        <span>Total - {{ total_stock }} | Remaining to calculate - {{ to_calculate }} | Stock Count - {{ cross_0_count }}</span>
+                        <span>Total - {{ total_stock }} | Remaining to calculate - {{ to_calculate }} | Stock Count - {{ bearish_count }}</span>
                     </div>
-                    {% if cross_0_list %}
+                    {% if bearish_list %}
                     <table class="table table-hover align-middle">
                         <thead>
                         <tr>
@@ -21,7 +21,7 @@
                         </tr>
                         </thead>
                         <tbody>
-                        {% for row in cross_0_list %}
+                        {% for row in bearish_list %}
                         <tr>
                             <td>{{ forloop.counter }}</td>
                             <td>{{ row.symbol }}</td>
