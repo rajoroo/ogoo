@@ -43,7 +43,7 @@ def ogoo_logout(request):
 @login_required
 def home_page(request):
     """Config page view"""
-    return render(request, "home.html", {})
+    return None
 
 
 @login_required

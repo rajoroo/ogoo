@@ -6,6 +6,9 @@ dist/
 wheels/
 *.egg-info
 
+# Django static files
+staticfiles/
+
 # Virtual environments
 .venv
 

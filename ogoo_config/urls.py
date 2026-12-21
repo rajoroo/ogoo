@@ -18,28 +18,15 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import include, path
 
-from orange import views
-
 urlpatterns = [
-    path("orange/", admin.site.urls),
-    path("accounts/", include("django.contrib.auth.urls")),
-    path("login/", views.login),
-    path("logout/", views.ogoo_logout, name="logout-view"),
-    path("", views.home_page, name="home-view"),
-    path("confs/", views.configuration_page, name="config-view"),
-    path("upload/", views.upload_stocks, name="upload-view"),
-    path("fetch/<str:model_name>/", views.fetch_data, name="fetch-view"),
     path(
-        "fetch_all/<str:model_name>/",
-        views.fetch_data,
-        {"fetch_type": "all"},
-        name="fetch-all-view",
+        "orange/",
+        include(
+            [
+                path("admin/", admin.site.urls),
+                path("accounts/", include("django.contrib.auth.urls")),
+                path("", include("orange.urls")),
+            ]
+        ),
     ),
-    path("supertrend/<str:model_name>/", views.supertrend_page, name="supertrend-view"),
-    path(
-        "stochasticrsi/<str:model_name>/",
-        views.stochasticrsi_page,
-        name="stochasticrsi-view",
-    ),
-    path("standard/<str:model_name>/", views.standard_page, name="standard-view"),
 ]

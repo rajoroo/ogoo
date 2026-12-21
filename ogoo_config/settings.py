@@ -147,6 +147,10 @@ MAILERS = {
     },
 }
 
+LOGIN_URL = "/orange/accounts/login/"
+LOGIN_REDIRECT_URL = "/orange/"
+LOGOUT_REDIRECT_URL = "/orange/accounts/login/"
+
 ORANGE_API_KEY = os.environ["ORANGE_API_KEY"]
 TELEGRAM_BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
 TELEGRAM_CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]

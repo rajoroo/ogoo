@@ -1,4 +1,5 @@
 from django import template
+from django.urls import reverse
 
 register = template.Library()
 
@@ -15,17 +16,17 @@ def show_menu_navbar(page, path):
                 {
                     "name": "m30_supertrend",
                     "display_name": "30 Minute Supertrend",
-                    "url": "/supertrend/m30/",
+                    "url": reverse("supertrend-view", args=["m30"]),
                 },
                 {
                     "name": "hr_supertrend",
                     "display_name": "Hourly Supertrend",
-                    "url": "/supertrend/hourly/",
+                    "url": reverse("supertrend-view", args=["hourly"]),
                 },
                 {
                     "name": "day_stochasticrsi",
                     "display_name": "Daily StochasticRSI",
-                    "url": "/stochasticrsi/daily/",
+                    "url": reverse("stochasticrsi-view", args=["daily"]),
                 },
             ],
         },
@@ -34,28 +35,28 @@ def show_menu_navbar(page, path):
             "icon": "bi-clock-history",
             "display_name": "30 Minute",
             "display_type": "single",
-            "url": "/standard/m30/",
+            "url": reverse("standard-view", args=["m30"]),
         },
         {
             "name": "hourly",
             "icon": "bi-clock",
             "display_name": "Hourly",
             "display_type": "single",
-            "url": "/standard/hourly/",
+            "url": reverse("standard-view", args=["hourly"]),
         },
         {
             "name": "daily",
             "icon": "bi-calendar-event",
             "display_name": "Daily",
             "display_type": "single",
-            "url": "/standard/daily/",
+            "url": reverse("standard-view", args=["daily"]),
         },
         {
             "name": "settings",
             "icon": "bi-gear",
             "display_name": "Settings",
             "display_type": "single",
-            "url": "/confs/",
+            "url": reverse("config-view"),
         },
     ]
 
