@@ -19,6 +19,7 @@ def fetch_m30_stock_data():
         if recs.exists():
             config_obj, _ = ConfigData.objects.get_or_create(name="access_token")
             if config_obj.value:
+                send_telegram_message(message="start sending M30 Report")
                 kite = get_kite_client()
                 is_kite_valid = is_kite_session_valid(kite)
 
