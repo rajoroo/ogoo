@@ -44,6 +44,22 @@
         <div class="col-12 col-sm-12">
             <div class="card nifty-table">
                 <div class="card-header border-bottom">
+                    <h5 class="card-title mb-0">Track 30 Minute</h5>
+                    <span>Total - {{ track_m30_total_stock }} | Remaining to calculate - {{ track_m30_to_calculate }} | Stock Count - {{ track_m30_count }}</span>
+                </div>
+                <div class="card-body">
+                    <div class="btn-list">
+                        <a href="{% url 'fetch-all-view' 'track_m30' %}" class="btn btn-primary btn-invert-hover">Fetch Track All 30 Minute Supertrend Data</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12 col-sm-12">
+            <div class="card nifty-table">
+                <div class="card-header border-bottom">
                     <h5 class="card-title mb-0">Hourly</h5>
                     <span>Total - {{ hr_total_stock }} | Remaining to calculate - {{ hr_to_calculate }} | Stock Count - {{ hr_count }}</span>
                 </div>

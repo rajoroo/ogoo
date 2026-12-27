@@ -6,12 +6,22 @@ from django.shortcuts import redirect, render
 from kiteconnect import KiteConnect
 
 from orange.forms import UploadFileForm
-from orange.models import ConfigData, DayCandles, HrCandles, M30Candles
+from orange.models import ConfigData, DayCandles, HrCandles, M30Candles, TrackM30Candles
 from orange.stock_fetch import stochasticrsi_queryset, supertrend_queryset
 from orange.tools import get_kite_client, upload_stock_list_file
 
-MODEL_NAME: dict = {"m30": M30Candles, "hourly": HrCandles, "daily": DayCandles}
-MODEL_DISPLAY_NAME: dict = {"m30": "30 Minute", "hourly": "Hourly", "daily": "Daily"}
+MODEL_NAME: dict = {
+    "m30": M30Candles,
+    "track_m30": TrackM30Candles,
+    "hourly": HrCandles,
+    "daily": DayCandles,
+}
+MODEL_DISPLAY_NAME: dict = {
+    "m30": "30 Minute",
+    "track_m30": "Track 30 Minute",
+    "hourly": "Hourly",
+    "daily": "Daily",
+}
 
 
 @login_required
@@ -29,7 +39,7 @@ def login(request):
         config_obj.value = data["access_token"]
         config_obj.save()
         kite.set_access_token(data["access_token"])
-        return redirect("home-view")
+        return redirect("config-view")
 
     return render(request, "login.html", {})
 
@@ -51,10 +61,16 @@ def configuration_page(request):
     """Config page view"""
     kite = KiteConnect(api_key=settings.ORANGE_API_KEY)
     configs = ConfigData.objects.all()
+
     # 30 Minute
     m30_qs = M30Candles.objects.filter(is_fetched=True).count()
     m30_to_calculate = M30Candles.objects.filter(is_fetched=False).count()
     m30_total_stock = M30Candles.objects.all().count()
+
+    # Track 30 Minute
+    track_m30_qs = TrackM30Candles.objects.filter(is_fetched=True).count()
+    track_m30_to_calculate = TrackM30Candles.objects.filter(is_fetched=False).count()
+    track_m30_total_stock = TrackM30Candles.objects.all().count()
 
     # Hourly
     hr_qs = HrCandles.objects.filter(is_fetched=True).count()
@@ -72,6 +88,9 @@ def configuration_page(request):
         "m30_count": m30_qs,
         "m30_to_calculate": m30_to_calculate,
         "m30_total_stock": m30_total_stock,
+        "track_m30_count": track_m30_qs,
+        "track_m30_to_calculate": track_m30_to_calculate,
+        "track_m30_total_stock": track_m30_total_stock,
         "hr_count": hr_qs,
         "hr_to_calculate": hr_to_calculate,
         "hr_total_stock": hr_total_stock,
@@ -151,6 +170,29 @@ def supertrend_page(request, model_name):
         "total_stock": total_stock,
     }
     return render(request, "stock/supertrend/page.html", context)
+
+
+@login_required
+def track_supertrend_page(request, model_name):
+    """Track Supertrend View"""
+    model_object = MODEL_NAME.get(model_name, False)
+    if not model_object:
+        raise Exception("Model name not found")
+
+    model_display_name = MODEL_DISPLAY_NAME.get(model_name, False)
+    qs = supertrend_queryset(model_object)
+    cross_below_qs = qs.filter(cross_below=True)
+    to_calculate = model_object.objects.filter(is_fetched=False).count()
+    total_stock = model_object.objects.all().count()
+
+    context = {
+        "title_prefix": model_display_name,
+        "cross_below_list": cross_below_qs,
+        "cross_below_count": cross_below_qs.count(),
+        "to_calculate": to_calculate,
+        "total_stock": total_stock,
+    }
+    return render(request, "stock/track_supertrend/page.html", context)
 
 
 @login_required

@@ -6,7 +6,7 @@ from django_apscheduler import util
 from django_apscheduler.jobstores import DjangoJobStore
 from django_apscheduler.models import DjangoJobExecution
 
-from orange.jobs import fetch_stock_data, reset_stock_data
+from orange.jobs import fetch_m30_stock_data, reset_m30_stock_data, track_m30_stock_data
 
 
 class Command(BaseCommand):
@@ -21,19 +21,37 @@ class Command(BaseCommand):
         )
 
         scheduler.add_job(
-            fetch_stock_data,
-            "interval",
-            minutes=3,
-            id="job_3_minutes",
+            fetch_m30_stock_data,
+            trigger=CronTrigger(
+                day_of_week="mon-fri",
+                hour="9-16",
+                minute="*/2",
+                timezone="Asia/Kolkata",
+            ),
+            id="fetch_m30_every_2_minutes",
             replace_existing=True,
         )
 
         scheduler.add_job(
-            reset_stock_data,
+            reset_m30_stock_data,
             trigger="cron",
+            day_of_week="mon-fri",
             minute="20,50",
             hour="9-15",
-            id="job_30_minutes",
+            timezone="Asia/Kolkata",
+            id="reset_m30_every_30_minutes",
+            replace_existing=True,
+        )
+
+        scheduler.add_job(
+            track_m30_stock_data,
+            trigger=CronTrigger(
+                day_of_week="mon-fri",
+                hour="9-15",
+                minute="0,15,30,45",
+                timezone="Asia/Kolkata",
+            ),
+            id="fetch_track_m30_every_15_minutes",
             replace_existing=True,
         )
 

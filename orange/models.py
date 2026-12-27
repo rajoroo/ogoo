@@ -110,18 +110,21 @@ class CandleSticks(models.Model):
         """String representation of trend"""
         return self.symbol
 
-    def get_date(self):
+    def get_date(self, duration):
         to_date = date.today()
-        yesterday = to_date - timedelta(days=1)
-        from_date = yesterday.replace(year=yesterday.year - 1)
-        return from_date, to_date
+        from_date_dict = {
+            "30minute": to_date - timedelta(days=60),
+            "60minute": to_date - relativedelta(years=1),
+            "day": to_date - relativedelta(years=2),
+        }
+        return from_date_dict[duration], to_date
 
     def get_duration(self):
         return "60minute"
 
     def generate_result(self, kite):
-        from_date, to_date = self.get_date()
         duration = self.get_duration()
+        from_date, to_date = self.get_date(duration)
         try:
             historical_data = kite.historical_data(
                 self.instrument, from_date, to_date, duration
@@ -190,11 +193,6 @@ class M30Candles(CandleSticks):
             )
         ]
 
-    def get_date(self):
-        to_date = date.today()
-        from_date = to_date - timedelta(days=60)
-        return from_date, to_date
-
     def get_duration(self):
         return "30minute"
 
@@ -207,12 +205,6 @@ class HrCandles(CandleSticks):
                 fields=["symbol"], name="%(app_label)s_%(class)s_unique_stock"
             )
         ]
-
-    def get_date(self):
-        to_date = date.today()
-        yesterday = to_date - timedelta(days=1)
-        from_date = yesterday.replace(year=yesterday.year - 1)
-        return from_date, to_date
 
     def get_duration(self):
         return "60minute"
@@ -227,10 +219,18 @@ class DayCandles(CandleSticks):
             )
         ]
 
-    def get_date(self):
-        to_date = date.today()
-        from_date = to_date - relativedelta(years=2)
-        return from_date, to_date
-
     def get_duration(self):
         return "day"
+
+
+class TrackM30Candles(CandleSticks):
+    class Meta:
+        ordering = ["symbol"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["symbol"], name="%(app_label)s_%(class)s_unique_stock"
+            )
+        ]
+
+    def get_duration(self):
+        return "30minute"

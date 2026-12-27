@@ -62,6 +62,34 @@ def supertrend_queryset(model_object):
             default=Value(False),
             output_field=BooleanField(),
         ),
+        cross_below=Case(
+            *[
+                When(
+                    Q(**{f"close_{i}__lt": F(f"sup_{i}")}),
+                    then=Value(True),
+                )
+                for i in range(9)
+            ],
+            default=Value(False),
+            output_field=BooleanField(),
+        ),
+    )
+
+
+def track_supertrend_queryset(model_object):
+    return model_object.objects.annotate(
+        crossed=Case(
+            *[
+                When(
+                    Q(**{f"close_{i}__gt": F(f"sup_{i}")})
+                    & Q(**{f"close_{i + 1}__lt": F(f"sup_{i + 1}")}),
+                    then=Value(True),
+                )
+                for i in range(9)
+            ],
+            default=Value(False),
+            output_field=BooleanField(),
+        ),
     )
 
 

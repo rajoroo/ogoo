@@ -16,6 +16,20 @@ def get_kite_client():
     return kite
 
 
+def is_kite_session_valid(kite) -> bool:
+    try:
+        # Lightweight call to test token validity
+        kite.profile()
+        return True
+    except exceptions.TokenException:
+        # Raised if the token is expired, invalid, or logged out
+        return False
+    except Exception as e:
+        # Handle network timeouts or other API errors separately
+        print(f"Unexpected error checking session: {e}")
+        return False
+
+
 def upload_stock_list_file(csv_file, model_object):
     # Read CSV
     stream = io.StringIO(csv_file.read().decode("utf-8"))

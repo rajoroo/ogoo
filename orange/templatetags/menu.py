@@ -31,6 +31,19 @@ def show_menu_navbar(page, path):
             ],
         },
         {
+            "name": "track",
+            "icon": "bi-calculator",
+            "display_name": "Track",
+            "display_type": "dropdown",
+            "submenu": [
+                {
+                    "name": "track_m30_supertrend",
+                    "display_name": "Track 30 Minute Supertrend",
+                    "url": reverse("track-supertrend-view", args=["track_m30"]),
+                },
+            ],
+        },
+        {
             "name": "m30",
             "icon": "bi-clock-history",
             "display_name": "30 Minute",

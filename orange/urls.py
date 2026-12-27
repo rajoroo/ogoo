@@ -34,6 +34,11 @@ urlpatterns = [
     ),
     path("supertrend/<str:model_name>/", views.supertrend_page, name="supertrend-view"),
     path(
+        "track_supertrend/<str:model_name>/",
+        views.track_supertrend_page,
+        name="track-supertrend-view",
+    ),
+    path(
         "stochasticrsi/<str:model_name>/",
         views.stochasticrsi_page,
         name="stochasticrsi-view",
