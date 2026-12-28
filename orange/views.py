@@ -148,7 +148,6 @@ def supertrend_page(request, model_name):
     qs = supertrend_queryset(model_object)
     cross_0_qs = qs.filter(cross_0=True)
     cross_2_qs = qs.filter(cross_2=True)
-    cross_9_qs = qs.filter(cross_9=True)
     bullish_qs = qs.filter(bullish=True)
     bearish_qs = qs.filter(bearish=True)
     to_calculate = model_object.objects.filter(is_fetched=False).count()
@@ -160,8 +159,6 @@ def supertrend_page(request, model_name):
         "cross_0_count": cross_0_qs.count(),
         "cross_2_list": cross_2_qs,
         "cross_2_count": cross_2_qs.count(),
-        "cross_9_list": cross_9_qs,
-        "cross_9_count": cross_9_qs.count(),
         "bullish_list": bullish_qs,
         "bullish_count": bullish_qs.count(),
         "bearish_list": bearish_qs,

@@ -4,7 +4,7 @@ from html import escape
 from django.utils import timezone
 
 from orange.models import ConfigData, M30Candles, TrackM30Candles
-from orange.stock_fetch import supertrend_queryset
+from orange.stock_fetch import stochasticrsi_queryset, supertrend_queryset
 from orange.telegram_util import send_telegram_message
 from orange.tools import get_kite_client, is_kite_session_valid
 
@@ -45,13 +45,6 @@ def fetch_m30_stock_data():
                         message += "\n".join(
                             f"• {escape(symbol)}" for symbol in cross_2_qs
                         )
-                        cross_9_qs = qs.filter(cross_9=True).values_list(
-                            "symbol", flat=True
-                        )
-                        message += "\n\n<b>30 Minute Supertrend Cross 9</b>\n\n"
-                        message += "\n".join(
-                            f"• {escape(symbol)}" for symbol in cross_9_qs
-                        )
                         send_telegram_message(message=message)
                         print("Report send")
 
@@ -80,13 +73,26 @@ def track_m30_stock_data():
                     print(rec.symbol, "Fetching stock data:", datetime.now())
                     rec.generate_result(kite)
 
-                # Check remaining records
                 if not TrackM30Candles.objects.filter(is_fetched=False).exists():
-                    qs = supertrend_queryset(TrackM30Candles)
-                    cross_0_qs = qs.filter(cross_below=True).values_list(
+                    # Supertrend below
+                    sup_qs = supertrend_queryset(TrackM30Candles)
+                    cross_below_sup_qs = sup_qs.filter(cross_below=True).values_list(
                         "symbol", flat=True
                     )
-                    message = "<b>Track 30 Minute Supertrend Cross below</b>\n\n"
-                    message += "\n".join(f"• {escape(symbol)}" for symbol in cross_0_qs)
+                    message = "<b>Track 30 Minute Supertrend Cross Below</b>\n\n"
+                    message += "\n".join(
+                        f"• {escape(symbol)}" for symbol in cross_below_sup_qs
+                    )
+                    # Stochastic below
+                    strsi_qs = stochasticrsi_queryset(TrackM30Candles)
+                    cross_below_strsi_qs = strsi_qs.filter(
+                        cross_below=True
+                    ).values_list("symbol", flat=True)
+                    message += (
+                        "\n\n<b>Track 30 Minute Stochastic RSI Cross Below</b>\n\n"
+                    )
+                    message += "\n".join(
+                        f"• {escape(symbol)}" for symbol in cross_below_strsi_qs
+                    )
                     send_telegram_message(message=message)
                     print("Report send")

@@ -29,19 +29,7 @@ def supertrend_queryset(model_object):
                     & Q(**{f"close_{i + 1}__lt": F(f"sup_{i + 1}")}),
                     then=Value(True),
                 )
-                for i in range(3)
-            ],
-            default=Value(False),
-            output_field=BooleanField(),
-        ),
-        cross_9=Case(
-            *[
-                When(
-                    Q(**{f"close_{i}__gt": F(f"sup_{i}")})
-                    & Q(**{f"close_{i + 1}__lt": F(f"sup_{i + 1}")}),
-                    then=Value(True),
-                )
-                for i in range(9)
+                for i in range(4)
             ],
             default=Value(False),
             output_field=BooleanField(),
@@ -63,13 +51,10 @@ def supertrend_queryset(model_object):
             output_field=BooleanField(),
         ),
         cross_below=Case(
-            *[
-                When(
-                    Q(**{f"close_{i}__lt": F(f"sup_{i}")}),
-                    then=Value(True),
-                )
-                for i in range(9)
-            ],
+            When(
+                Q(close_0__lte=F("sup_0")),
+                then=Value(True),
+            ),
             default=Value(False),
             output_field=BooleanField(),
         ),
@@ -108,6 +93,14 @@ def stochasticrsi_queryset(model_object):
         cross_1=Case(
             When(
                 Q(strsi_1__gte=80) & Q(strsi_2__lt=80),
+                then=Value(True),
+            ),
+            default=Value(False),
+            output_field=BooleanField(),
+        ),
+        cross_below=Case(
+            When(
+                Q(strsi_0__lte=20),
                 then=Value(True),
             ),
             default=Value(False),
