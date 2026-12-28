@@ -177,15 +177,19 @@ def track_supertrend_page(request, model_name):
         raise Exception("Model name not found")
 
     model_display_name = MODEL_DISPLAY_NAME.get(model_name, False)
-    qs = supertrend_queryset(model_object)
-    cross_below_qs = qs.filter(cross_below=True)
+    sup_qs = supertrend_queryset(model_object)
+    cross_below_sup_qs = sup_qs.filter(cross_below=True)
+    strsi_qs = stochasticrsi_queryset(model_object)
+    cross_below_strsi_qs = strsi_qs.filter(cross_below=True)
     to_calculate = model_object.objects.filter(is_fetched=False).count()
     total_stock = model_object.objects.all().count()
 
     context = {
         "title_prefix": model_display_name,
-        "cross_below_list": cross_below_qs,
-        "cross_below_count": cross_below_qs.count(),
+        "cross_below_sup_list": cross_below_sup_qs,
+        "cross_below_sup_count": cross_below_sup_qs.count(),
+        "cross_below_strsi_list": cross_below_strsi_qs,
+        "cross_below_strsi_count": cross_below_strsi_qs.count(),
         "to_calculate": to_calculate,
         "total_stock": total_stock,
     }

@@ -3,30 +3,30 @@
     <div class="col-12 col-sm-12">
         <div class="card nifty-table">
             <div class="card-header border-bottom">
-                <h5 class="card-title mb-0">30 Minute Supertrend Cross Below</h3>
+                <h5 class="card-title mb-0">30 Minute Stochastic RSI Cross Below</h3>
             </div>
             <div class="card-body">
                 <div class="table-responsive">
                     <div class="pt-3 text-end">
-                        <span>Total - {{ total_stock }} | Remaining to calculate - {{ to_calculate }} | Stock Count - {{ cross_below_count }}</span>
+                        <span>Total - {{ total_stock }} | Remaining to calculate - {{ to_calculate }} | Stock Count - {{ cross_below_strsi_count }}</span>
                     </div>
-                    {% if cross_below_list %}
+                    {% if cross_below_strsi_list %}
                     <table class="table table-hover align-middle">
                         <thead>
                         <tr>
                             <th>S.No</th>
                             <th>Symbol</th>
                             <th>Close</th>
-                            <th>Supertrend</th>
+                            <th>Stcohastic RSI</th>
                         </tr>
                         </thead>
                         <tbody>
-                        {% for row in cross_below_list %}
+                        {% for row in cross_below_strsi_list %}
                         <tr>
                             <td>{{ forloop.counter }}</td>
                             <td>{{ row.symbol }}</td>
                             <td>{{ row.close_0 }}</td>
-                            <td>{{ row.sup_0 }}</td>
+                            <td>{{ row.strsi_0 }}</td>
                         </tr>
                         {% endfor %}
                         </tbody>
