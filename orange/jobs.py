@@ -4,7 +4,11 @@ from html import escape
 from django.utils import timezone
 
 from orange.models import ConfigData, HrCandles, TrackHrCandles
-from orange.stock_fetch import stochasticrsi_queryset, supertrend_queryset
+from orange.stock_fetch import (
+    stochastic_queryset,
+    stochasticrsi_queryset,
+    supertrend_queryset,
+)
 from orange.telegram_util import send_telegram_message
 from orange.tools import get_kite_client, is_kite_session_valid
 
@@ -17,7 +21,7 @@ def fetch_hourly_stock_data():
         config_obj, _ = ConfigData.objects.get_or_create(name="access_token")
         if config_obj.value:
             model_object.objects.all().update(is_fetched=False)
-            message = "<b>Fetch Hourly Report<b>\n\n"
+            message = "<i>---Fetch Hourly Report---<i>"
             kite = get_kite_client()
             is_kite_valid = is_kite_session_valid(kite)
 
@@ -38,7 +42,7 @@ def fetch_hourly_stock_data():
                     message += "\n\n<b>Hourly Supertrend Cross 3</b>\n\n"
                     message += "\n".join(f"• {escape(symbol)}" for symbol in cross_2_qs)
                     print("Report send", datetime.now())
-            message += "\n\n<b>Send Fetched hourly Report</b>"
+            message += "\n\n<i>---Send Fetched hourly Report---</i>"
             send_telegram_message(message=message)
 
 
@@ -50,7 +54,7 @@ def track_hourly_stock_data():
         config_obj, _ = ConfigData.objects.get_or_create(name="access_token")
         if config_obj.value:
             model_object.objects.all().update(is_fetched=False)
-            message = "<b>Track Hourly Report</b>\n\n"
+            message = "<i>---Track Hourly Report---</i>"
             kite = get_kite_client()
             is_kite_valid = is_kite_session_valid(kite)
 
@@ -68,7 +72,7 @@ def track_hourly_stock_data():
                     message += "\n".join(
                         f"• {escape(symbol)}" for symbol in cross_below_sup_qs
                     )
-                    # Stochastic RSI below
+                    # Stochastic RSI below 20
                     strsi_qs = stochasticrsi_queryset(model_object)
                     cross_below_strsi_qs = strsi_qs.filter(
                         cross_below=True
@@ -77,15 +81,15 @@ def track_hourly_stock_data():
                     message += "\n".join(
                         f"• {escape(symbol)}" for symbol in cross_below_strsi_qs
                     )
-                    # Stochastic below
-                    str_qs = stochastic_queryset(model_object)
-                    cross_below_str_qs = str_qs.filter(cross_below=True).values_list(
+                    # Stochastic below 50
+                    st_qs = stochastic_queryset(model_object)
+                    cross_below_st_qs = st_qs.filter(cross_below=True).values_list(
                         "symbol", flat=True
                     )
                     message += "\n\n<b>Track Hourly Stochastic K Cross Below</b>\n\n"
                     message += "\n".join(
-                        f"• {escape(symbol)}" for symbol in cross_below_str_qs
+                        f"• {escape(symbol)}" for symbol in cross_below_st_qs
                     )
                     print("Report send", datetime.now())
-            message += "\n\n<b>Send Tracked Hourly Report</b>"
+            message += "\n\n<i>---Send Tracked Hourly Report---</i>"
             send_telegram_message(message=message)

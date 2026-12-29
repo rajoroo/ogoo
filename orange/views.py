@@ -7,7 +7,11 @@ from kiteconnect import KiteConnect
 
 from orange.forms import UploadFileForm
 from orange.models import ConfigData, DayCandles, HrCandles, M30Candles, TrackHrCandles
-from orange.stock_fetch import stochasticrsi_queryset, supertrend_queryset
+from orange.stock_fetch import (
+    stochastic_queryset,
+    stochasticrsi_queryset,
+    supertrend_queryset,
+)
 from orange.tools import get_kite_client, upload_stock_list_file
 
 MODEL_NAME: dict = {
@@ -181,6 +185,8 @@ def track_supertrend_page(request, model_name):
     cross_below_sup_qs = sup_qs.filter(cross_below=True)
     strsi_qs = stochasticrsi_queryset(model_object)
     cross_below_strsi_qs = strsi_qs.filter(cross_below=True)
+    st_qs = stochastic_queryset(model_object)
+    cross_below_st_qs = st_qs.filter(cross_below=True)
     to_calculate = model_object.objects.filter(is_fetched=False).count()
     total_stock = model_object.objects.all().count()
 
@@ -190,6 +196,8 @@ def track_supertrend_page(request, model_name):
         "cross_below_sup_count": cross_below_sup_qs.count(),
         "cross_below_strsi_list": cross_below_strsi_qs,
         "cross_below_strsi_count": cross_below_strsi_qs.count(),
+        "cross_below_st_list": cross_below_st_qs,
+        "cross_below_st_count": cross_below_st_qs.count(),
         "to_calculate": to_calculate,
         "total_stock": total_stock,
     }

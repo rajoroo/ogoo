@@ -59,7 +59,7 @@ def show_menu_navbar(page, path):
         },
         {
             "name": "track_hourly",
-            "icon": "bi-clock",
+            "icon": "bi-alarm",
             "display_name": "Track Hourly",
             "display_type": "single",
             "url": reverse("standard-view", args=["track_hr"]),
