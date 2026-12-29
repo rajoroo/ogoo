@@ -37,9 +37,9 @@ def show_menu_navbar(page, path):
             "display_type": "dropdown",
             "submenu": [
                 {
-                    "name": "track_m30_supertrend",
-                    "display_name": "Track 30 Minute Supertrend",
-                    "url": reverse("track-supertrend-view", args=["track_m30"]),
+                    "name": "track_hr_supertrend",
+                    "display_name": "Track Hourly Supertrend",
+                    "url": reverse("track-supertrend-view", args=["track_hr"]),
                 },
             ],
         },
@@ -56,6 +56,13 @@ def show_menu_navbar(page, path):
             "display_name": "Hourly",
             "display_type": "single",
             "url": reverse("standard-view", args=["hourly"]),
+        },
+        {
+            "name": "track_hourly",
+            "icon": "bi-clock",
+            "display_name": "Track Hourly",
+            "display_type": "single",
+            "url": reverse("standard-view", args=["track_hr"]),
         },
         {
             "name": "daily",

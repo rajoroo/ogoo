@@ -6,20 +6,20 @@ from django.shortcuts import redirect, render
 from kiteconnect import KiteConnect
 
 from orange.forms import UploadFileForm
-from orange.models import ConfigData, DayCandles, HrCandles, M30Candles, TrackM30Candles
+from orange.models import ConfigData, DayCandles, HrCandles, M30Candles, TrackHrCandles
 from orange.stock_fetch import stochasticrsi_queryset, supertrend_queryset
 from orange.tools import get_kite_client, upload_stock_list_file
 
 MODEL_NAME: dict = {
     "m30": M30Candles,
-    "track_m30": TrackM30Candles,
     "hourly": HrCandles,
+    "track_hr": TrackHrCandles,
     "daily": DayCandles,
 }
 MODEL_DISPLAY_NAME: dict = {
     "m30": "30 Minute",
-    "track_m30": "Track 30 Minute",
     "hourly": "Hourly",
+    "track_hr": "Track Hourly",
     "daily": "Daily",
 }
 
@@ -67,10 +67,10 @@ def configuration_page(request):
     m30_to_calculate = M30Candles.objects.filter(is_fetched=False).count()
     m30_total_stock = M30Candles.objects.all().count()
 
-    # Track 30 Minute
-    track_m30_qs = TrackM30Candles.objects.filter(is_fetched=True).count()
-    track_m30_to_calculate = TrackM30Candles.objects.filter(is_fetched=False).count()
-    track_m30_total_stock = TrackM30Candles.objects.all().count()
+    # Track Hourly
+    track_hr_qs = TrackHrCandles.objects.filter(is_fetched=True).count()
+    track_hr_to_calculate = TrackHrCandles.objects.filter(is_fetched=False).count()
+    track_hr_total_stock = TrackHrCandles.objects.all().count()
 
     # Hourly
     hr_qs = HrCandles.objects.filter(is_fetched=True).count()
@@ -88,9 +88,9 @@ def configuration_page(request):
         "m30_count": m30_qs,
         "m30_to_calculate": m30_to_calculate,
         "m30_total_stock": m30_total_stock,
-        "track_m30_count": track_m30_qs,
-        "track_m30_to_calculate": track_m30_to_calculate,
-        "track_m30_total_stock": track_m30_total_stock,
+        "track_hr_count": track_hr_qs,
+        "track_hr_to_calculate": track_hr_to_calculate,
+        "track_hr_total_stock": track_hr_total_stock,
         "hr_count": hr_qs,
         "hr_to_calculate": hr_to_calculate,
         "hr_total_stock": hr_total_stock,
@@ -230,7 +230,7 @@ def standard_page(request, model_name):
         raise Exception("Model name not found")
 
     model_display_name = MODEL_DISPLAY_NAME.get(model_name, False)
-    qs = model_object.objects.filter(is_fetched=True)
+    qs = model_object.objects.all()
     to_calculate = model_object.objects.filter(is_fetched=False).count()
     total_stock = model_object.objects.all().count()
 

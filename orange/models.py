@@ -114,8 +114,8 @@ class CandleSticks(models.Model):
         to_date = date.today()
         from_date_dict = {
             "30minute": to_date - timedelta(days=60),
-            "60minute": to_date - relativedelta(years=1),
-            "day": to_date - relativedelta(years=2),
+            "60minute": to_date - timedelta(days=60),
+            "day": to_date - relativedelta(years=1),
         }
         return from_date_dict[duration], to_date
 
@@ -223,7 +223,7 @@ class DayCandles(CandleSticks):
         return "day"
 
 
-class TrackM30Candles(CandleSticks):
+class TrackHrCandles(CandleSticks):
     class Meta:
         ordering = ["symbol"]
         constraints = [
@@ -233,4 +233,4 @@ class TrackM30Candles(CandleSticks):
         ]
 
     def get_duration(self):
-        return "30minute"
+        return "60minute"

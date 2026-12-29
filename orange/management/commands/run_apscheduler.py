@@ -6,7 +6,7 @@ from django_apscheduler import util
 from django_apscheduler.jobstores import DjangoJobStore
 from django_apscheduler.models import DjangoJobExecution
 
-from orange.jobs import fetch_m30_stock_data, reset_m30_stock_data, track_m30_stock_data
+from orange.jobs import fetch_hourly_stock_data, track_hourly_stock_data
 
 
 class Command(BaseCommand):
@@ -21,37 +21,26 @@ class Command(BaseCommand):
         )
 
         scheduler.add_job(
-            fetch_m30_stock_data,
-            trigger=CronTrigger(
-                day_of_week="mon-fri",
-                hour="9-16",
-                minute="*/2",
-                timezone="Asia/Kolkata",
-            ),
-            id="fetch_m30_every_2_minutes",
-            replace_existing=True,
-        )
-
-        scheduler.add_job(
-            reset_m30_stock_data,
-            trigger="cron",
-            day_of_week="mon-fri",
-            minute="20,50",
-            hour="9-15",
-            timezone="Asia/Kolkata",
-            id="reset_m30_every_30_minutes",
-            replace_existing=True,
-        )
-
-        scheduler.add_job(
-            track_m30_stock_data,
+            fetch_hourly_stock_data,
             trigger=CronTrigger(
                 day_of_week="mon-fri",
                 hour="9-15",
-                minute="0,15,30,45",
+                minute="25",
                 timezone="Asia/Kolkata",
             ),
-            id="fetch_track_m30_every_15_minutes",
+            id="fetch_hourly_every_hour",
+            replace_existing=True,
+        )
+
+        scheduler.add_job(
+            track_hourly_stock_data,
+            trigger=CronTrigger(
+                day_of_week="mon-fri",
+                hour="9-15",
+                minute="25,55",
+                timezone="Asia/Kolkata",
+            ),
+            id="track_hourly_every_30_minutes",
             replace_existing=True,
         )
 

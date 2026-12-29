@@ -2,8 +2,8 @@ from django import forms
 
 MODEL_CHOICES = [
     ("m30", "30 Minute"),
-    ("track_m30", "Track 30 Minute"),
     ("hourly", "Hourly"),
+    ("track_hr", "Track Hourly"),
     ("daily", "Daily"),
 ]
 

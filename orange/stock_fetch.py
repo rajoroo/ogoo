@@ -107,3 +107,18 @@ def stochasticrsi_queryset(model_object):
             output_field=BooleanField(),
         ),
     )
+
+
+def stochastic_queryset(model_object):
+    return model_object.objects.filter(
+        is_fetched=True,
+    ).annotate(
+        cross_below=Case(
+            When(
+                Q(k_0__lte=50),
+                then=Value(True),
+            ),
+            default=Value(False),
+            output_field=BooleanField(),
+        ),
+    )
