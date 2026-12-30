@@ -21,7 +21,7 @@ def fetch_hourly_stock_data():
         config_obj, _ = ConfigData.objects.get_or_create(name="access_token")
         if config_obj.value:
             model_object.objects.all().update(is_fetched=False)
-            message = "<i>---Fetch Hourly Report---<i>"
+            message = "<i>---Fetch Hourly Report---</i>"
             kite = get_kite_client()
             is_kite_valid = is_kite_session_valid(kite)
 
