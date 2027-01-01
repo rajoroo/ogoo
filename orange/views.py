@@ -174,6 +174,32 @@ def supertrend_page(request, model_name):
 
 
 @login_required
+def stochastic_page(request, model_name):
+    """Stochastic View"""
+    model_object = MODEL_NAME.get(model_name, False)
+    if not model_object:
+        raise Exception("Model name not found")
+
+    model_display_name = MODEL_DISPLAY_NAME.get(model_name, False)
+    st_qs = stochastic_queryset(model_object)
+    cross_above_40_st_qs = st_qs.filter(cross_above_40=True)
+    cross_below_50_st_qs = st_qs.filter(cross_below=True)
+    to_calculate = model_object.objects.filter(is_fetched=False).count()
+    total_stock = model_object.objects.all().count()
+
+    context = {
+        "title_prefix": model_display_name,
+        "cross_above_40_st_list": cross_above_40_st_qs,
+        "cross_above_40_st_count": cross_above_40_st_qs.count(),
+        "cross_below_50_st_list": cross_below_50_st_qs,
+        "cross_below_50_st_count": cross_below_50_st_qs.count(),
+        "to_calculate": to_calculate,
+        "total_stock": total_stock,
+    }
+    return render(request, "stock/stochastic/page.html", context)
+
+
+@login_required
 def track_supertrend_page(request, model_name):
     """Track Supertrend View"""
     model_object = MODEL_NAME.get(model_name, False)

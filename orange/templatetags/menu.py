@@ -28,6 +28,11 @@ def show_menu_navbar(page, path):
                     "display_name": "Daily StochasticRSI",
                     "url": reverse("stochasticrsi-view", args=["daily"]),
                 },
+                {
+                    "name": "day_stochastic",
+                    "display_name": "Daily Stochastic",
+                    "url": reverse("stochastic-view", args=["daily"]),
+                },
             ],
         },
         {
